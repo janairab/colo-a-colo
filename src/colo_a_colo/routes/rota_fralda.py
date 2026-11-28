@@ -10,8 +10,11 @@ from colo_a_colo.database import get_db
 # Importa a classe responsável pelas consultas relacionadas aos bebês
 from colo_a_colo.domain.bebe import Bebe
 
-# Importa a função que registra a rotina e os dados da fralda na mesma transação
-from colo_a_colo.services.serv_fralda import registrar_fralda_completa
+# Importa a classe responsável pelos registros de fralda
+from colo_a_colo.domain.fralda import Fralda
+
+# Importa a função responsável pelo registro genérico de rotinas
+from colo_a_colo.services.serv_rotina import registrar_evento_completo
 
 # Cria um Blueprint para agrupar as rotas relacionadas à fralda
 fralda_bp = Blueprint("fralda", __name__)
@@ -132,10 +135,12 @@ def nova_fralda():
             notas = request.form.get("notas", "").strip() or None
 
             # Registra a fralda e a rotina na mesma transação
-            registrar_fralda_completa(
+            registrar_evento_completo(
                 conn,
                 id_bebe,
+                "fralda",
                 data_hora,
+                Fralda.registrar_fralda,
                 xixi,
                 coco,
                 notas

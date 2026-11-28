@@ -10,8 +10,11 @@ from colo_a_colo.database import get_db
 # Importa a classe responsável pelas consultas relacionadas aos bebês
 from colo_a_colo.domain.bebe import Bebe
 
-# Importa a função que registra a rotina e os dados do banho na mesma transação
-from colo_a_colo.services.serv_banho import registrar_banho_completo
+# Importa a classe responsável pelos registros de banho
+from colo_a_colo.domain.banho import Banho
+
+# Importa a função responsável pelo registro genérico de rotinas
+from colo_a_colo.services.serv_rotina import registrar_evento_completo
 
 # Cria um Blueprint para agrupar as rotas relacionadas ao banho
 banho_bp = Blueprint("banho", __name__)
@@ -116,10 +119,12 @@ def novo_banho():
             notas = request.form.get("notas", "").strip() or None
 
             # Registra o banho e a rotina na mesma transação
-            registrar_banho_completo(
+            registrar_evento_completo(
                 conn,
                 id_bebe,
+                "banho",
                 data_hora,
+                Banho.registrar_banho,
                 notas
             )
 

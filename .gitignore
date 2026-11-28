@@ -5,4 +5,3 @@ __pycache__/
 *.egg-info/
 docs/**
 !docs/criar_tabelas.sql
-data/colo_a_colo.db

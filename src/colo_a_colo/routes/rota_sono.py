@@ -10,8 +10,11 @@ from colo_a_colo.database import get_db
 # Importa a classe responsável pelas consultas relacionadas aos bebês
 from colo_a_colo.domain.bebe import Bebe
 
-# Importa a função que registra a rotina e os dados do sono na mesma transação
-from colo_a_colo.services.serv_sono import registrar_sono_completo
+# Importa a classe responsável pelos registros de sono
+from colo_a_colo.domain.sono import Sono
+
+# Importa a função genérica para registrar qualquer tipo de rotina
+from colo_a_colo.services.serv_rotina import registrar_evento_completo
 
 # Cria um Blueprint para agrupar as rotas relacionadas ao sono
 sono_bp = Blueprint("sono", __name__)
@@ -138,11 +141,13 @@ def novo_sono():
             # Recebe as observações e remove espaços desnecessários
             notas = request.form.get("notas", "").strip() or None
 
-            # Registra o sono e a rotina na mesma transação
-            registrar_sono_completo(
+            # Registra o sono utilizando a função genérica de rotinas
+            registrar_evento_completo(
                 conn,
                 id_bebe,
+                "sono",
                 data_hora,
+                Sono.registrar_sono,
                 fim_sono,
                 notas
             )
@@ -169,7 +174,7 @@ def novo_sono():
 
         # Carrega o template sono.html e apresenta o formulário no navegador
         return render_template(
-            # Indica o nome do arquivo HTML que será apresentado            
+            # Indica o nome do arquivo HTML que será apresentado           
             "sono.html",
             
             # Envia a lista de bebês para preencher o campo de seleção
