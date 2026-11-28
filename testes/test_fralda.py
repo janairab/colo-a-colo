@@ -15,7 +15,7 @@ def conn():
     # Cria a tabela fralda com a mesma estrutura utilizada no projeto
     conexao.execute("""
         CREATE TABLE fralda (
-            id_registro INTEGER PRIMARY KEY,
+            id_rotina INTEGER PRIMARY KEY,
 
             -- Armazena 0 para não e 1 para sim
             xixi INTEGER NOT NULL DEFAULT 0
@@ -48,7 +48,7 @@ def test_registrar_so_xixi(conn):
 
     # Consulta os valores armazenados na tabela
     resultado = conn.execute(
-        "SELECT xixi, coco FROM fralda WHERE id_registro = 1"
+        "SELECT xixi, coco FROM fralda WHERE id_rotina = 1"
     ).fetchone()
 
     # Confirma que xixi foi registrado como 1 e cocô como 0
@@ -63,7 +63,7 @@ def test_registrar_so_coco(conn):
 
     # Consulta os valores armazenados na tabela
     resultado = conn.execute(
-        "SELECT xixi, coco FROM fralda WHERE id_registro = 2"
+        "SELECT xixi, coco FROM fralda WHERE id_rotina = 2"
     ).fetchone()
 
     # Confirma que xixi foi registrado como 0 e cocô como 1
@@ -78,7 +78,7 @@ def test_registrar_ambos(conn):
 
     # Consulta os valores armazenados na tabela
     resultado = conn.execute(
-        "SELECT xixi, coco FROM fralda WHERE id_registro = 3"
+        "SELECT xixi, coco FROM fralda WHERE id_rotina = 3"
     ).fetchone()
 
     # Confirma que os dois campos foram registrados como 1
@@ -96,7 +96,7 @@ def test_impedir_registro_sem_selecao(conn):
 
     # Consulta se algum registro foi inserido
     resultado = conn.execute(
-        "SELECT * FROM fralda WHERE id_registro = 4"
+        "SELECT * FROM fralda WHERE id_rotina = 4"
     ).fetchone()
 
     # Confirma que nenhum registro foi criado

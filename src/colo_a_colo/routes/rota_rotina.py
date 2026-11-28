@@ -1,4 +1,3 @@
-
 from flask import Blueprint, request, session, redirect, url_for, render_template
 
 # Importa datetime para trabalhar com datas e horários

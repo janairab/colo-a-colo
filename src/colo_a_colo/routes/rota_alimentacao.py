@@ -1,4 +1,3 @@
-
 # Importa os recursos necessários do Flask
 from flask import Blueprint, request, session, redirect, url_for, render_template
 
@@ -14,9 +13,11 @@ from colo_a_colo.database import get_db
 # Importa a classe responsável pelas consultas relacionadas aos bebês
 from colo_a_colo.domain.bebe import Bebe
 
-# Importa a função que registra a rotina e os dados da alimentação na mesma transação
-from colo_a_colo.services.serv_alimentacao import registrar_alimentacao_completa
+# Importa a classe responsável pelos registros de alimentação
+from colo_a_colo.domain.alimentacao import Alimentacao
 
+# Importa a função genérica para registrar qualquer tipo de rotina
+from colo_a_colo.services.serv_rotina import registrar_evento_completo
 
 # Cria um Blueprint para agrupar as rotas relacionadas à alimentação
 alimentacao_bp = Blueprint("alimentacao", __name__)
@@ -254,11 +255,13 @@ def nova_alimentacao():
             # Recebe as observações e remove espaços desnecessários
             notas = request.form.get("notas", "").strip() or None
 
-            # Registra a alimentação e a rotina na mesma transação
-            registrar_alimentacao_completa(
+            # Registra a alimentação utilizando a função genérica de rotinas
+            registrar_evento_completo(
                 conn,
                 id_bebe,
+                "alimentacao",
                 data_hora,
+                Alimentacao.registrar_alimentacao,
                 tipo_alimentacao,
                 alimento,
                 fim_amamentacao,
