@@ -40,14 +40,14 @@ def nova_rotina():
         # Obtém a data e a hora atuais
         agora = datetime.now()
 
-        # Calcula a data mínima permitida, considerando os últimos 50 anos
+        # Calcula a data mínima permitida, considerando o último ano
         try:
-            data_minima = agora.replace(year=agora.year - 50)
+            data_minima = agora.replace(year=agora.year - 1)
 
         # Corrige a data caso o ano anterior não tenha 29 de fevereiro
         except ValueError:
             data_minima = agora.replace(
-                year=agora.year - 50,
+                year=agora.year - 1,
                 day=28
             )
 
@@ -55,16 +55,37 @@ def nova_rotina():
         data_minima_html = data_minima.strftime("%Y-%m-%dT%H:%M")
         data_maxima_html = agora.strftime("%Y-%m-%dT%H:%M")
 
+        # Armazena os dados enviados pelo formulário
+        dados_formulario = (
+            request.form.to_dict() if request.method == "POST" else {}
+        )
+
+        # Apresenta novamente o formulário com os dados e a mensagem de erro
+        def apresentar_formulario(erro=None):
+            return render_template(
+                "rotina.html",
+                bebes=bebes,
+                data_minima_html=data_minima_html,
+                data_maxima_html=data_maxima_html,
+                id_bebe=dados_formulario.get("id_bebe", ""),
+                data_hora=dados_formulario.get(
+                    "data_hora", data_maxima_html
+                ),
+                tipo_registro=dados_formulario.get("tipo_registro", ""),
+                notas=dados_formulario.get("notas", ""),
+                erro=erro
+            ), 400 if erro else 200
+
         # Verifica se o formulário foi enviado
         if request.method == "POST":
 
             # Recebe o ID do bebê e valida se é um número inteiro
             try:
-                id_bebe = int(request.form.get("id_bebe", ""))
+                id_bebe = int(dados_formulario.get("id_bebe", ""))
 
-            # Impede o avanço caso o ID não seja válido
+            # Apresenta um erro caso o ID não seja válido
             except (ValueError, TypeError):
-                return "<h1>Bebê inválido</h1>", 400
+                return apresentar_formulario("Bebê inválido")
 
             # Verifica se o bebê pertence ao cuidador que iniciou a sessão
             cursor.execute("""
@@ -77,45 +98,46 @@ def nova_rotina():
 
             # Impede o registro caso o bebê não pertença ao cuidador
             if not bebe:
-                return "<h1>Bebê inválido</h1>", 400
+                return apresentar_formulario("Bebê inválido")
 
             # Recebe e converte a data e a hora informadas no formulário
             try:
                 data_hora = datetime.fromisoformat(
-                    request.form.get("data_hora", "")
+                    dados_formulario.get("data_hora", "")
                 )
 
             # Apresenta um erro caso a data ou a hora sejam inválidas
             except (ValueError, TypeError):
-                return "<h1>Data e hora inválidas</h1>", 400
+                return apresentar_formulario("Data e hora inválidas")
 
             # Obtém novamente a data e a hora atuais para realizar as validações
             agora = datetime.now()
 
-            # Calcula o limite inferior dos últimos 50 anos
+            # Calcula o limite inferior do último ano
             try:
-                limite_inferior = agora.replace(year=agora.year - 50)
+                limite_inferior = agora.replace(year=agora.year - 1)
 
             # Corrige a data caso o ano anterior não tenha 29 de fevereiro
             except ValueError:
                 limite_inferior = agora.replace(
-                    year=agora.year - 50,
+                    year=agora.year - 1,
                     day=28
                 )
 
             # Verifica se a data está dentro do período permitido
             # A data não pode ser anterior ao limite nem posterior ao momento atual
             if not limite_inferior <= data_hora <= agora:
-                return (
-                    "<h1>A data deve estar dentro dos últimos 50 anos e não pode ser futura</h1>",
-                    400
+                return apresentar_formulario(
+                    "A data deve estar dentro do último ano e não pode ser futura"
                 )
 
             # Recebe o tipo de registro escolhido pelo cuidador
-            tipo_registro = request.form.get("tipo_registro", "").strip()
+            tipo_registro = dados_formulario.get(
+                "tipo_registro", ""
+            ).strip()
 
             # Recebe as observações e remove espaços desnecessários
-            notas = request.form.get("notas", "").strip() or None
+            notas = dados_formulario.get("notas", "").strip() or None
 
             # Define os destinos permitidos para cada tipo de registro
             destinos = {
@@ -127,7 +149,7 @@ def nova_rotina():
 
             # Verifica se o tipo de registro informado é permitido
             if tipo_registro not in destinos:
-                return "<h1>Tipo de registro inválido</h1>", 400
+                return apresentar_formulario("Tipo de registro inválido")
 
             # Encaminha o cuidador para o formulário específico do registro escolhido
             # Os dados iniciais são enviados como parâmetros da URL
@@ -139,13 +161,9 @@ def nova_rotina():
             ))
 
         # Apresenta o formulário de criação de rotina
-        return render_template(
-            "rotina.html",
-            bebes=bebes,
-            data_minima_html=data_minima_html,
-            data_maxima_html=data_maxima_html
-        )
+        return apresentar_formulario()
 
     finally:
         # Fecha a conexão com a base de dados
         conn.close()
+        

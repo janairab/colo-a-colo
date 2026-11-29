@@ -34,6 +34,9 @@ def novo_banho():
     data_hora = request.args.get("data_hora")
     notas = request.args.get("notas", "")
 
+    # Guarda os dados enviados pelo formulário para preservar em caso de erro
+    dados_formulario = request.form.to_dict() if request.method == "POST" else {}
+
     # Abre a conexão com o banco de dados
     conn = get_db()
 
@@ -42,20 +45,46 @@ def novo_banho():
         # Obtém a data e a hora atuais
         agora = datetime.now()
 
-        # Calcula a data mínima permitida, considerando os últimos 50 anos
+        # Calcula a data mínima permitida, considerando o último ano
         try:
-            data_minima = agora.replace(year=agora.year - 50)
+            data_minima = agora.replace(year=agora.year - 1)
 
         # Corrige a data caso o ano anterior não tenha 29 de fevereiro
         except ValueError:
             data_minima = agora.replace(
-                year=agora.year - 50,
+                year=agora.year - 1,
                 day=28
             )
 
         # Converte as datas para o formato aceito pelo campo datetime-local do HTML
         data_minima_html = data_minima.strftime("%Y-%m-%dT%H:%M")
         data_maxima_html = agora.strftime("%Y-%m-%dT%H:%M")
+
+        # Consulta os bebês pertencentes ao cuidador que iniciou a sessão
+        bebes = Bebe.consultar_bebes(conn, session["id_cuidador"])
+
+        # Verifica se o cuidador já possui algum bebê cadastrado
+        if not bebes:
+            return """
+            <h1>Registrar banho</h1>
+            <p>Você ainda não tem bebês cadastrados</p>
+            <a href="/novo/bebe">Registrar bebê</a>
+            """
+
+        # Define a função responsável por apresentar o formulário
+        def apresentar_formulario(erro=None):
+
+            # Carrega o formulário com os dados recebidos ou preenchidos
+            return render_template(
+                "banho.html",
+                bebes=bebes,
+                data_minima_html=data_minima_html,
+                data_maxima_html=data_maxima_html,
+                id_bebe=dados_formulario.get("id_bebe", id_bebe),
+                data_hora=dados_formulario.get("data_hora", data_hora or ""),
+                notas=dados_formulario.get("notas", notas or ""),
+                erro=erro
+            ), 400 if erro else 200
 
         # Verifica se o formulário foi enviado
         if request.method == "POST":
@@ -66,7 +95,7 @@ def novo_banho():
 
             # Apresenta um erro caso o ID não seja válido
             except (ValueError, TypeError):
-                return "<h1>Bebê inválido</h1>", 400
+                return apresentar_formulario("Bebê inválido")
 
             # Verifica se o bebê pertence ao cuidador que iniciou a sessão
             cursor = conn.cursor()
@@ -81,7 +110,7 @@ def novo_banho():
 
             # Impede o registro caso o bebê não pertença ao cuidador
             if not bebe:
-                return "<h1>Bebê inválido</h1>", 400
+                return apresentar_formulario("Bebê inválido")
 
             # Recebe e converte a data e a hora informadas no formulário
             try:
@@ -91,28 +120,27 @@ def novo_banho():
 
             # Apresenta um erro caso a data ou a hora sejam inválidas
             except (ValueError, TypeError):
-                return "<h1>Data e hora inválidas</h1>", 400
+                return apresentar_formulario("Data e hora inválidas")
 
             # Atualiza a data e a hora atuais para realizar as validações
             agora = datetime.now()
 
-            # Calcula o limite inferior dos últimos 50 anos
+            # Calcula o limite inferior do último ano
             try:
-                limite_inferior = agora.replace(year=agora.year - 50)
+                limite_inferior = agora.replace(year=agora.year - 1)
 
             # Corrige a data caso o ano anterior não tenha 29 de fevereiro
             except ValueError:
                 limite_inferior = agora.replace(
-                    year=agora.year - 50,
+                    year=agora.year - 1,
                     day=28
                 )
 
             # Verifica se a data está dentro do período permitido
             # A data não pode ser anterior ao limite nem posterior ao momento atual
             if not limite_inferior <= data_hora <= agora:
-                return (
-                    "<h1>A data deve estar dentro dos últimos 50 anos e não pode ser futura</h1>",
-                    400
+                return apresentar_formulario(
+                    "A data deve estar dentro do último ano e não pode ser futura"
                 )
 
             # Recebe as observações e remove espaços desnecessários
@@ -137,41 +165,8 @@ def novo_banho():
             <a href="/">Voltar à página inicial</a>
             """
 
-        # Consulta os bebês pertencentes ao cuidador que iniciou a sessão
-        bebes = Bebe.consultar_bebes(conn, session["id_cuidador"])
-
-        # Verifica se o cuidador já possui algum bebê cadastrado
-        if not bebes:
-            return """
-            <h1>Registrar banho</h1>
-            <p>Você ainda não tem bebês cadastrados</p>
-            <a href="/novo/bebe">Registrar bebê</a>
-            """
-
-        # Carrega o template banho.html e apresenta o formulário no navegador
-        return render_template(
-
-            # Indica o nome do arquivo HTML que será apresentado            
-            "banho.html",
-
-            # Envia a lista de bebês para preencher o campo de seleção
-            bebes=bebes,
-
-            # Envia a data mínima permitida para o formulário
-            data_minima_html=data_minima_html,
-
-            # Envia a data máxima permitida para o formulário
-            data_maxima_html=data_maxima_html,
-
-            # Envia o ID do bebê recebido pela rota de rotina
-            id_bebe=id_bebe,
-
-            # Envia a data e a hora recebidas pela rota de rotina
-            data_hora=data_hora,
-
-            # Envia as notas recebidas pela rota de rotina
-            notas=notas
-        )
+        # Apresenta o formulário para registrar um banho
+        return apresentar_formulario()
 
     # Garante que a conexão com o banco de dados seja fechada
     finally:

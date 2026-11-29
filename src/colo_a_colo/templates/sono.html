@@ -1,4 +1,3 @@
-
 {% from "componentes/botoes_limpar.html" import campo_com_limpeza %}
 
 <!DOCTYPE html>
@@ -25,6 +24,11 @@
     <!-- Título da página -->
     <h1>Registrar Sono</h1>
 
+    <!-- Apresenta a mensagem de erro, caso exista -->
+    {% if erro %}
+        <p role="alert">{{ erro }}</p>
+    {% endif %}
+
     <!-- Formulário para registrar o sono do bebê -->
     <form method="POST" action="/novo/sono">
 
@@ -37,7 +41,12 @@
 
             <!-- Percorre a lista de bebês recebida do Flask -->
             {% for bebe in bebes %}
-                <option value="{{ bebe[0] }}">{{ bebe[1] }}</option>
+                <option
+                    value="{{ bebe[0] }}"
+                    {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
+                >
+                    {{ bebe[1] }}
+                </option>
             {% endfor %}
         </select>
 
@@ -52,6 +61,7 @@
                 type="datetime-local"
                 id="data_hora"
                 name="data_hora"
+                value="{{ data_hora or '' }}"
                 min="{{ data_minima_html }}"
                 max="{{ data_maxima_html }}"
                 required
@@ -69,6 +79,9 @@
                 type="datetime-local"
                 id="fim_sono"
                 name="fim_sono"
+                value="{{ fim_sono or '' }}"
+                min="{{ data_minima_html }}"
+                max="{{ data_maxima_html }}"
             >
         {% endcall %}
 
@@ -84,7 +97,7 @@
                 name="notas"
                 rows="3"
                 placeholder="Adicione alguma observação..."
-            ></textarea>
+            >{{ notas or '' }}</textarea>
         {% endcall %}
 
         <br><br>
@@ -96,6 +109,37 @@
         <p><a href="/">Voltar à página inicial</a></p>
 
     </form>
+
+    <!-- Atualiza o término automaticamente e remove mensagens de erro -->
+    <script>
+        // Obtém os campos do formulário
+        const inicioSono = document.getElementById("data_hora");
+        const fimSono = document.getElementById("fim_sono");
+        const formulario = document.querySelector("form");
+        const mensagemErro = document.querySelector("[role='alert']");
+
+        // Preenche o término com o início quando estiver vazio
+        if (!fimSono.value) {
+            fimSono.value = inicioSono.value;
+        }
+
+        // Atualiza o término quando o início é alterado
+        inicioSono.addEventListener("change", function () {
+            if (!fimSono.dataset.alterado) {
+                fimSono.value = inicioSono.value;
+            }
+        });
+
+        // Identifica quando o término é alterado manualmente
+        fimSono.addEventListener("input", function () {
+            fimSono.dataset.alterado = "true";
+        });
+
+        // Remove a mensagem de erro quando algum campo é alterado
+        formulario.addEventListener("input", function () {
+            if (mensagemErro) mensagemErro.remove();
+        });
+    </script>
 
     <!-- Carrega o JavaScript dos botões de limpar -->
     <script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>

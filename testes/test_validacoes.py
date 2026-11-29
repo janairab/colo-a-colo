@@ -87,7 +87,7 @@ def test_calcular_fim_amamentacao_mesmo_dia():
 def test_calcular_fim_amamentacao_dia_seguinte():
     inicio = datetime.now().replace(
         hour=23, minute=0, second=0, microsecond=0
-    ) - timedelta(days=1)
+    ) - timedelta(days=2)
 
     resultado = calcular_fim_amamentacao(inicio, "00:30")
 
@@ -104,9 +104,11 @@ def test_calcular_fim_amamentacao_horario_invalido():
     with pytest.raises(ValueError):
         calcular_fim_amamentacao(inicio, "25:90")
 
-
 def test_calcular_fim_amamentacao_futuro():
     inicio = datetime.now() - timedelta(minutes=10)
+    horario_futuro = (
+        datetime.now() + timedelta(hours=1)
+    ).strftime("%H:%M")
 
     with pytest.raises(ValueError):
-        calcular_fim_amamentacao(inicio, "23:59")
+        calcular_fim_amamentacao(inicio, horario_futuro)
