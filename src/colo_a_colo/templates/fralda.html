@@ -1,4 +1,3 @@
-
 {% from "componentes/botoes_limpar.html" import campo_com_limpeza %}
 
 <!DOCTYPE html>
@@ -25,6 +24,11 @@
     <!-- Título da página -->
     <h1>Registrar Troca de Fralda</h1>
 
+    <!-- Apresenta a mensagem de erro, caso exista -->
+    {% if erro %}
+        <p role="alert">{{ erro }}</p>
+    {% endif %}
+
     <!-- Formulário para registrar a troca de fralda do bebê -->
     <form method="POST" action="/novo/fralda">
 
@@ -37,7 +41,12 @@
 
             <!-- Percorre a lista de bebês recebida do Flask -->
             {% for bebe in bebes %}
-                <option value="{{ bebe[0] }}">{{ bebe[1] }}</option>
+                <option
+                    value="{{ bebe[0] }}"
+                    {% if id_bebe|string == bebe[0]|string %}selected{% endif %}
+                >
+                    {{ bebe[1] }}
+                </option>
             {% endfor %}
         </select>
 
@@ -52,13 +61,12 @@
                 type="datetime-local"
                 id="data_hora"
                 name="data_hora"
+                value="{{ data_hora or '' }}"
                 min="{{ data_minima_html }}"
                 max="{{ data_maxima_html }}"
                 required
             >
         {% endcall %}
-
-        <br><br>
 
         <!-- Seleção do que foi encontrado na fralda -->
         <p>O que havia na fralda?</p>
@@ -69,6 +77,7 @@
             id="xixi"
             name="tipo_eliminacao"
             value="xixi"
+            {% if "xixi" in tipos_eliminacao %}checked{% endif %}
         >
         <label for="xixi">Xixi</label>
 
@@ -80,6 +89,7 @@
             id="coco"
             name="tipo_eliminacao"
             value="coco"
+            {% if "coco" in tipos_eliminacao %}checked{% endif %}
         >
         <label for="coco">Cocô</label>
 
@@ -95,7 +105,7 @@
                 name="notas"
                 rows="3"
                 placeholder="Adicione alguma observação..."
-            ></textarea>
+            >{{ notas or '' }}</textarea>
         {% endcall %}
 
         <br><br>

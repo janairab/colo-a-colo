@@ -23,6 +23,11 @@
     <!-- Apresenta o título da página -->
     <h1>Registrar Alimentação</h1>
 
+    <!-- Apresenta a mensagem de erro, caso exista -->
+    {% if erro %}
+        <p role="alert">{{ erro }}</p>
+    {% endif %}
+
     <!-- Envia os dados do formulário para a rota de alimentação -->
     <form method="POST" action="/novo/alimentacao">
 
@@ -38,7 +43,7 @@
             <!-- Percorre a lista de bebês recebida pela rota Python -->
             {% for bebe in bebes %}
 
-                <!-- Apresenta cada bebê e seleciona aquele recebido pela rota de rotina -->
+                <!-- Apresenta cada bebê e seleciona aquele recebido pela rota -->
                 <option
                     value="{{ bebe[0] }}"
                     {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
@@ -62,9 +67,9 @@
             <option value="">Selecione uma opção</option>
 
             <!-- Opções de alimentação disponíveis -->
-            <option value="amamentacao">Amamentação</option>
-            <option value="mamadeira">Mamadeira</option>
-            <option value="solidos">Sólidos</option>
+            <option value="amamentacao" {% if dados_formulario.get('tipo_alimentacao') == 'amamentacao' %}selected{% endif %}>Amamentação</option>
+            <option value="mamadeira" {% if dados_formulario.get('tipo_alimentacao') == 'mamadeira' %}selected{% endif %}>Mamadeira</option>
+            <option value="solidos" {% if dados_formulario.get('tipo_alimentacao') == 'solidos' %}selected{% endif %}>Sólidos</option>
 
         </select>
 
@@ -102,9 +107,9 @@
                 <!-- Apresenta a opção inicial do campo -->
                 <option value="">Selecione uma opção</option>
 
-                <option value="esquerda">Esquerda</option>
-                <option value="direita">Direita</option>
-                <option value="ambas">Ambas</option>
+                <option value="esquerda" {% if dados_formulario.get('mama_lados') == 'esquerda' %}selected{% endif %}>Esquerda</option>
+                <option value="direita" {% if dados_formulario.get('mama_lados') == 'direita' %}selected{% endif %}>Direita</option>
+                <option value="ambas" {% if dados_formulario.get('mama_lados') == 'ambas' %}selected{% endif %}>Ambas</option>
 
             </select>
 
@@ -119,6 +124,7 @@
                     type="time"
                     id="fim_amamentacao"
                     name="fim_amamentacao"
+                    value="{{ dados_formulario.get('fim_amamentacao', '') }}"
                 >
             {% endcall %}
 
@@ -140,8 +146,8 @@
                 <!-- Apresenta a opção inicial do campo -->
                 <option value="">Selecione uma opção</option>
 
-                <option value="leite_materno">Leite materno</option>
-                <option value="formula">Fórmula</option>
+                <option value="leite_materno" {% if dados_formulario.get('alimento') == 'leite_materno' %}selected{% endif %}>Leite materno</option>
+                <option value="formula" {% if dados_formulario.get('alimento') == 'formula' %}selected{% endif %}>Fórmula</option>
 
             </select>
 
@@ -158,6 +164,7 @@
                     name="quantidade"
                     min="0.1"
                     step="0.1"
+                    value="{{ dados_formulario.get('quantidade', '') }}"
                 >
             {% endcall %}
 
@@ -183,6 +190,7 @@
                     id="alimento_solido"
                     name="alimento"
                     placeholder="Ex.: Papa de legumes"
+                    value="{{ dados_formulario.get('alimento', '') }}"
                 >
             {% endcall %}
 
@@ -199,6 +207,7 @@
                     name="quantidade"
                     min="0.1"
                     step="0.1"
+                    value="{{ dados_formulario.get('quantidade', '') }}"
                 >
             {% endcall %}
 
@@ -216,9 +225,9 @@
                 <!-- Apresenta a opção inicial do campo -->
                 <option value="">Selecione uma opção</option>
 
-                <option value="tudo">Tudo</option>
-                <option value="suficiente">Suficiente</option>
-                <option value="pouco">Pouco</option>
+                <option value="tudo" {% if dados_formulario.get('aceitacao') == 'tudo' %}selected{% endif %}>Tudo</option>
+                <option value="suficiente" {% if dados_formulario.get('aceitacao') == 'suficiente' %}selected{% endif %}>Suficiente</option>
+                <option value="pouco" {% if dados_formulario.get('aceitacao') == 'pouco' %}selected{% endif %}>Pouco</option>
 
             </select>
 
@@ -236,7 +245,7 @@
                 name="notas"
                 rows="3"
                 placeholder="Adicione alguma observação..."
-            >{{ notas or '' }}</textarea>
+            >{{ dados_formulario.get('notas', notas or '') }}</textarea>
         {% endcall %}
 
         <br><br>

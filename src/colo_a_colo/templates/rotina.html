@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -16,6 +15,11 @@
     <!-- Título da página -->
     <h1>Adicionar Rotina</h1>
 
+    <!-- Apresenta mensagens de erro -->
+    {% if erro %}
+        <p role="alert">{{ erro }}</p>
+    {% endif %}
+
     <!-- Formulário para selecionar os dados iniciais do registro -->
     <form method="POST" action="{{ url_for('rotina.nova_rotina') }}">
 
@@ -26,7 +30,10 @@
             <option value="">Selecione o bebê</option>
 
             {% for bebe in bebes %}
-                <option value="{{ bebe[0] }}">
+                <option
+                    value="{{ bebe[0] }}"
+                    {% if id_bebe|string == bebe[0]|string %}selected{% endif %}
+                >
                     {{ bebe[1] }}
                 </option>
             {% endfor %}
@@ -43,7 +50,7 @@
             name="data_hora"
             min="{{ data_minima_html }}"
             max="{{ data_maxima_html }}"
-            value="{{ data_maxima_html }}"
+            value="{{ data_hora }}"
             required
         >
 
@@ -54,10 +61,10 @@
         <select id="tipo_registro" name="tipo_registro" required>
 
             <option value="">Selecione o tipo de registro</option>
-            <option value="alimentacao">Alimentação</option>
-            <option value="sono">Sono</option>
-            <option value="banho">Banho</option>
-            <option value="fralda">Fralda</option>
+            <option value="alimentacao" {% if tipo_registro == "alimentacao" %}selected{% endif %}>Alimentação</option>
+            <option value="sono" {% if tipo_registro == "sono" %}selected{% endif %}>Sono</option>
+            <option value="banho" {% if tipo_registro == "banho" %}selected{% endif %}>Banho</option>
+            <option value="fralda" {% if tipo_registro == "fralda" %}selected{% endif %}>Fralda</option>
 
         </select>
 
@@ -70,7 +77,7 @@
             name="notas"
             rows="4"
             cols="40"
-        ></textarea>
+        >{{ notas }}</textarea>
 
         <br><br>
 

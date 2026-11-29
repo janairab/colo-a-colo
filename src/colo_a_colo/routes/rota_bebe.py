@@ -27,7 +27,7 @@ def novo_bebe():
 
         # Verifica se todos os campos obrigatórios foram preenchidos
         if not nome or not genero or not data_nascimento:
-            return "Preenche todos os campos.", 400
+            return "Preencha todos os campos", 400
 
         # Obtém o ID do cuidador que iniciou sessão
         id_cuidador = session["id_cuidador"]
