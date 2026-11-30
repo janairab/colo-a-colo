@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block titulo %}Meus Bebês | Colo a Colo{% endblock %}
+
+{% block conteudo %}
+
+<section class="pagina-login">
+
+    <div class="cartao-login">
+
+        <!-- Título principal da página -->
+        <h1>Meus pequenos amores!</h1>
+
+        <!-- Subtítulo da página -->
+        <h2>Bebês cadastrados 👶</h2>
+
+        <!-- Texto explicativo -->
+        <p class="texto-login">
+            Aqui você encontra os bebês cadastrados na sua conta.
+        </p>
+
+        <!-- Verifica se existem bebês cadastrados -->
+        {% if bebes %}
+
+            <!-- Lista os bebês associados ao cuidador logado -->
+            <div class="lista-bebes">
+
+                <!-- Percorre todos os bebês recebidos pela rota -->
+                {% for bebe in bebes %}
+
+                    <div class="item-bebe">
+
+                        <!-- Obtém o sexo do bebê, removendo espaços e padronizando letras -->
+                        {% set sexo = bebe[3]|string|trim|lower %}
+
+                        <!-- Apresenta um coração de acordo com o sexo -->
+                        {% if sexo == 'feminino' %}
+
+                            <span>💗</span>
+
+                        {% elif sexo == 'masculino' %}
+
+                            <span>💙</span>
+
+                        {% endif %}
+
+                        <!-- Apresenta o nome do bebê -->
+                        <strong>{{ bebe[1] }}</strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        <!-- Caso não existam bebês cadastrados -->
+        {% else %}
+
+            <p class="mensagem">
+                Nenhum bebê cadastrado ainda!
+            </p>
+
+        {% endif %}
+
+        <!-- Ações disponíveis para o cuidador -->
+        <div class="acoes-sucesso">
+
+            <!-- Permite cadastrar outro bebê -->
+            <a href="/novo/bebe" class="botao-login">
+                Cadastrar outro bebê 👶
+            </a>
+
+            <!-- Permite voltar à página inicial -->
+            <a href="/" class="link-voltar">
+                ← Voltar à página inicial
+            </a>
+
+        </div>
+
+        <!-- Mensagem no rodapé do cartão -->
+        <p class="rodape-formulario">
+            Cada pequeno momento merece ser lembrado!
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,241 +1,243 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% extends "base.html" %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block titulo %}Histórico de Registros | Colo a Colo{% endblock %}
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Histórico de Registros | Colo a Colo</title>
-</head>
+{% block conteudo %}
 
-<body>
+<section class="pagina-login">
+    <div class="cartao-login">
 
-    <!-- Título da página -->
-    <h1>Histórico de Registros</h1>
+        <!-- Título da página -->
+        <h1>Histórico de Registros 📋</h1>
 
-    <!-- Apresenta uma mensagem de erro, caso exista -->
-    {% if erro %}
-        <p role="alert">{{ erro }}</p>
-    {% endif %}
+        <p class="texto-login">
+            Consulte os cuidados e momentos registrados
+            ao longo do dia.
+        </p>
 
-    <!-- Formulário para consultar o histórico diário -->
-    <form method="GET" action="/consultar/historico">
+        <!-- Mensagem de erro -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-        <!-- Permite selecionar o bebê -->
-        <label for="id_bebe">Bebê:</label>
-        <br>
+        <!-- Formulário de consulta do histórico -->
+        <form method="GET" action="/consultar/historico">
 
-        <select id="id_bebe" name="id_bebe" required>
+            <!-- Seleção do bebê -->
+            <label for="id_bebe">Bebê:</label>
 
-            <option value="">Selecione o bebê</option>
+            <select id="id_bebe" name="id_bebe" required>
+                <option value="">Selecione o bebê</option>
 
-            <!-- Percorre os bebês pertencentes ao cuidador -->
-            {% for bebe in bebes %}
-                <option
-                    value="{{ bebe['id_bebe'] }}"
-                    {% if id_bebe_selecionado|string == bebe['id_bebe']|string %}selected{% endif %}
-                >
-                    {{ bebe['nome'] }}
-                </option>
-            {% endfor %}
+                {% for bebe in bebes %}
+                    <option
+                        value="{{ bebe['id_bebe'] }}"
+                        {% if id_bebe_selecionado|string == bebe['id_bebe']|string %}selected{% endif %}
+                    >
+                        {{ bebe['nome'] }}
+                    </option>
+                {% endfor %}
+            </select>
 
-        </select>
+            <!-- Seleção da data -->
+            <label for="data">Data:</label>
 
-        <br><br>
+            <input
+                type="date"
+                id="data"
+                name="data"
+                value="{{ data_selecionada }}"
+                required
+            >
 
-        <!-- Permite selecionar a data do histórico -->
-        <label for="data">Data:</label>
-        <br>
+            <!-- Botão de consulta -->
+            <button type="submit" class="botao-login">
+                Consultar histórico 🔎
+            </button>
 
-        <input
-            type="date"
-            id="data"
-            name="data"
-            value="{{ data_selecionada }}"
-            required
-        >
+        </form>
 
-        <br><br>
-
-        <!-- Envia os filtros para a rota de histórico -->
-        <button type="submit">Consultar</button>
-
-    </form>
-
-    <hr>
-
-    <!-- Verifica se existem bebês cadastrados -->
-    {% if not bebes %}
-
-        <p>Nenhum bebê cadastrado para consultar o histórico</p>
-
-    <!-- Verifica se existe um bebê selecionado -->
-    {% elif id_bebe_selecionado is none %}
-
-        <p>Selecione um bebê válido para consultar os registros</p>
-
-    <!-- Verifica se existem registros para os filtros selecionados -->
-    {% elif registros %}
-
-        <h2>Registros do dia {{ data_selecionada }}</h2>
-
-        <!-- Percorre os registros encontrados na consulta -->
-        {% for registro in registros %}
-
-            <article>
-
-                <!-- Apresenta o tipo de rotina e o horário -->
-                <h3>
-                    {% if registro.tipo_registro == "alimentacao" %}
-                        Alimentação 🥣
-
-                    {% elif registro.tipo_registro == "sono" %}
-                        Sono 🌙
-
-                    {% elif registro.tipo_registro == "banho" %}
-                        Banho 🛁
-
-                    {% elif registro.tipo_registro == "fralda" %}
-                        Troca de fralda 🩲
-
-                    {% else %}
-                        {{ registro.tipo_registro }}
-                    {% endif %}
-                </h3>
-
-                <!-- Apresenta a data e o horário do registro -->
-                <p>
-                    <strong>Data e hora:</strong>
-                    {{ registro.data_hora|replace("T", " ") }}
-                </p>
-
-                <!-- Apresenta os detalhes da alimentação -->
-                {% if registro.tipo_registro == "alimentacao" %}
-
-                    <p>
-                        <strong>Tipo:</strong>
-                        {{ registro.tipo_alimentacao }}
-                    </p>
-
-                    <!-- Apresenta os detalhes da amamentação -->
-                    {% if registro.tipo_alimentacao == "amamentacao" %}
-
-                        <p>
-                            <strong>Mama:</strong>
-                            {{ registro.mama_lados or "Não informado" }}
-                        </p>
-
-                        {% if registro.fim_amamentacao %}
-                            <p>
-                                <strong>Horário de término:</strong>
-                                {{ registro.fim_amamentacao|replace("T", " ") }}
-                            </p>
-                        {% else %}
-                            <p>Amamentação em andamento</p>
-                        {% endif %}
-
-                    <!-- Apresenta os detalhes da mamadeira -->
-                    {% elif registro.tipo_alimentacao == "mamadeira" %}
-
-                        <p>
-                            <strong>Alimento:</strong>
-                            {{ registro.alimento or "Não informado" }}
-                        </p>
-
-                        <p>
-                            <strong>Quantidade:</strong>
-                            {{ registro.quantidade or 0 }}
-                            {{ registro.ml_ou_g or "" }}
-                        </p>
-
-                    <!-- Apresenta os detalhes dos alimentos sólidos -->
-                    {% elif registro.tipo_alimentacao == "solidos" %}
-
-                        <p>
-                            <strong>Alimento:</strong>
-                            {{ registro.alimento or "Não informado" }}
-                        </p>
-
-                        <p>
-                            <strong>Quantidade:</strong>
-                            {{ registro.quantidade or 0 }}
-                            {{ registro.ml_ou_g or "" }}
-                        </p>
-
-                        <p>
-                            <strong>Aceitação:</strong>
-                            {{ registro.aceitacao or "Não informado" }}
-                        </p>
-
-                    {% endif %}
-
-                <!-- Apresenta os detalhes do sono -->
-                {% elif registro.tipo_registro == "sono" %}
-
-                    {% if registro.fim_sono %}
-
-                        <p>
-                            <strong>Horário de término:</strong>
-                            {{ registro.fim_sono|replace("T", " ") }}
-                        </p>
-
-                    {% else %}
-
-                        <p> Sono em andamento </p>
-
-                    {% endif %}
-
-                    <p>
-                        <strong>Duração:</strong>
-                        {{ registro.duracao_sono }}
-                    </p>
-
-                <!-- Apresenta os detalhes do banho -->
-                {% elif registro.tipo_registro == "banho" %}
-
-                <!-- Apresenta os detalhes da troca de fralda -->
-                {% elif registro.tipo_registro == "fralda" %}
-
-                    <!-- Verifica se houve xixi -->
-                    {% if registro.xixi %}
-                        <p>🩲: Xixi 💧</p>
-                    {% endif %}
-
-                    <!-- Verifica se houve cocô -->
-                    {% if registro.coco %}
-                        <p>🩲: Cocô 💩</p>
-                    {% endif %}
-
-                {% endif %}
-
-                <!-- Apresenta as observações, quando existirem -->
-                {% if registro.notas %}
-                    <p>
-                        <strong>Observações:</strong>
-                        {{ registro.notas }}
-                    </p>
-                {% endif %}
-
-            </article>
+        <div class="resultados-historico">
 
             <hr>
 
-        {% endfor %}
+            <!-- Verifica se existem bebês cadastrados -->
+            {% if not bebes %}
 
-    {% else %}
+                <p>Nenhum bebê cadastrado para consultar o histórico.</p>
 
-        <!-- Informa quando não existem registros para a data selecionada -->
-        <p>Nenhum registro encontrado para o bebê e a data selecionada</p>
+            <!-- Verifica se existe um bebê selecionado -->
+            {% elif id_bebe_selecionado is none %}
 
-    {% endif %}
+                <p>Selecione um bebê válido para consultar os registros.</p>
 
-    <!-- Permite retornar à página inicial -->
-    <p>
-        <a href="/">Voltar à página inicial</a>
-    </p>
+            <!-- Verifica se existem registros -->
+            {% elif registros %}
 
-</body>
-</html>
+                <h2>Registros do dia {{ data_selecionada }}</h2>
+
+                <!-- Percorre os registros encontrados -->
+                {% for registro in registros %}
+
+                    <article class="registro-historico">
+
+                        <!-- Tipo de registro -->
+                        <h3>
+                            {% if registro.tipo_registro == "alimentacao" %}
+                                Alimentação 🍼
+
+                            {% elif registro.tipo_registro == "sono" %}
+                                Sono 🌙
+
+                            {% elif registro.tipo_registro == "banho" %}
+                                Banho 🛁
+
+                            {% elif registro.tipo_registro == "fralda" %}
+                                Troca de fralda 🧷
+
+                            {% else %}
+                                {{ registro.tipo_registro }}
+                            {% endif %}
+                        </h3>
+
+                        <!-- Data e horário -->
+                        <p>
+                            <strong>Data e hora:</strong>
+                            {{ registro.data_hora|replace("T", " ") }}
+                        </p>
+
+                        <!-- Detalhes da alimentação -->
+                        {% if registro.tipo_registro == "alimentacao" %}
+
+                            <p>
+                                <strong>Tipo:</strong>
+                                {{ registro.tipo_alimentacao }}
+                            </p>
+
+                            <!-- Amamentação -->
+                            {% if registro.tipo_alimentacao == "amamentacao" %}
+
+                                <p>
+                                    <strong>Mama:</strong>
+                                    {{ registro.mama_lados or "Não informado" }}
+                                </p>
+
+                                {% if registro.fim_amamentacao %}
+                                    <p>
+                                        <strong>Horário de término:</strong>
+                                        {{ registro.fim_amamentacao|replace("T", " ") }}
+                                    </p>
+                                {% else %}
+                                    <p>Amamentação em andamento.</p>
+                                {% endif %}
+
+                            <!-- Mamadeira -->
+                            {% elif registro.tipo_alimentacao == "mamadeira" %}
+
+                                <p>
+                                    <strong>Alimento:</strong>
+                                    {{ registro.alimento or "Não informado" }}
+                                </p>
+
+                                <p>
+                                    <strong>Quantidade:</strong>
+                                    {{ registro.quantidade or 0 }}
+                                    {{ registro.ml_ou_g or "" }}
+                                </p>
+
+                            <!-- Alimentos sólidos -->
+                            {% elif registro.tipo_alimentacao == "solidos" %}
+
+                                <p>
+                                    <strong>Alimento:</strong>
+                                    {{ registro.alimento or "Não informado" }}
+                                </p>
+
+                                <p>
+                                    <strong>Quantidade:</strong>
+                                    {{ registro.quantidade or 0 }}
+                                    {{ registro.ml_ou_g or "" }}
+                                </p>
+
+                                <p>
+                                    <strong>Aceitação:</strong>
+                                    {{ registro.aceitacao or "Não informado" }}
+                                </p>
+
+                            {% endif %}
+
+                        <!-- Detalhes do sono -->
+                        {% elif registro.tipo_registro == "sono" %}
+
+                            {% if registro.fim_sono %}
+
+                                <p>
+                                    <strong>Horário de término:</strong>
+                                    {{ registro.fim_sono|replace("T", " ") }}
+                                </p>
+
+                            {% else %}
+
+                                <p>Sono em andamento.</p>
+
+                            {% endif %}
+
+                            <p>
+                                <strong>Duração:</strong>
+                                {{ registro.duracao_sono }}
+                            </p>
+
+                        <!-- Detalhes do banho -->
+                        {% elif registro.tipo_registro == "banho" %}
+
+                            <!-- Não existem campos adicionais de banho neste template -->
+
+                        <!-- Detalhes da troca de fralda -->
+                        {% elif registro.tipo_registro == "fralda" %}
+
+                            {% if registro.xixi %}
+                                <p>Xixi 💧</p>
+                            {% endif %}
+
+                            {% if registro.coco %}
+                                <p>Cocô 💩</p>
+                            {% endif %}
+
+                        {% endif %}
+
+                        <!-- Observações -->
+                        {% if registro.notas %}
+                            <p>
+                                <strong>Observações:</strong>
+                                {{ registro.notas }}
+                            </p>
+                        {% endif %}
+
+                    </article>
+
+                    <hr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    Nenhum registro encontrado para o bebê
+                    e a data selecionada.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Voltar à página inicial -->
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

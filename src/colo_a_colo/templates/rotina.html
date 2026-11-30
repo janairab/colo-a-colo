@@ -1,95 +1,101 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% extends "base.html" %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block titulo %}Rotina | Colo a Colo{% endblock %}
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Adicionar Rotina | Colo a Colo</title>
-</head>
-<body>
+{% block conteudo %}
 
-    <!-- Título da página -->
-    <h1>Adicionar Rotina</h1>
+<section class="pagina-login">
 
-    <!-- Apresenta mensagens de erro -->
-    {% if erro %}
-        <p role="alert">{{ erro }}</p>
-    {% endif %}
+    <div class="cartao-login">
 
-    <!-- Formulário para selecionar os dados iniciais do registro -->
-    <form method="POST" action="{{ url_for('rotina.nova_rotina') }}">
+        <!-- Título oficial da página -->
+        <h1 class="texto-login">Cada Momento Conta! 📋</h1>
 
-        <!-- Seleção do bebê -->
-        <label for="id_bebe">Bebê:</label>
-        <select id="id_bebe" name="id_bebe" required>
+        <h2>Adicionar rotina</h2>
 
-            <option value="">Selecione o bebê</option>
+        <!-- Apresenta mensagens de erro -->
+        {% if erro %}
+            <p class="mensagem-erro" role="alert">{{ erro }}</p>
+        {% endif %}
 
-            {% for bebe in bebes %}
-                <option
-                    value="{{ bebe[0] }}"
-                    {% if id_bebe|string == bebe[0]|string %}selected{% endif %}
-                >
-                    {{ bebe[1] }}
+        <!-- Formulário para selecionar os dados iniciais do registro -->
+        <form method="POST" action="{{ url_for('rotina.nova_rotina') }}">
+
+            <!-- Seleção do bebê -->
+            <label for="id_bebe">Bebê:</label>
+
+            <select id="id_bebe" name="id_bebe" required>
+                <option value="">Selecione o bebê</option>
+
+                {% for bebe in bebes %}
+                    <option
+                        value="{{ bebe[0] }}"
+                        {% if id_bebe|string == bebe[0]|string %}selected{% endif %}
+                    >
+                        {{ bebe[1] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <!-- Data e hora do registro -->
+            <label for="data_hora">Data e hora:</label>
+
+            <input
+                type="datetime-local"
+                id="data_hora"
+                name="data_hora"
+                min="{{ data_minima_html }}"
+                max="{{ data_maxima_html }}"
+                value="{{ data_hora }}"
+                required
+            >
+
+            <!-- Seleção do tipo de registro -->
+            <label for="tipo_registro">Tipo de registro:</label>
+
+            <select id="tipo_registro" name="tipo_registro" required>
+                <option value="">Selecione o tipo de registro</option>
+
+                <option value="alimentacao" {% if tipo_registro == "alimentacao" %}selected{% endif %}>
+                    Alimentação
                 </option>
-            {% endfor %}
 
-        </select>
+                <option value="sono" {% if tipo_registro == "sono" %}selected{% endif %}>
+                    Sono
+                </option>
 
-        <br><br>
+                <option value="banho" {% if tipo_registro == "banho" %}selected{% endif %}>
+                    Banho
+                </option>
 
-        <!-- Data e hora do registro -->
-        <label for="data_hora">Data e hora:</label>
-        <input
-            type="datetime-local"
-            id="data_hora"
-            name="data_hora"
-            min="{{ data_minima_html }}"
-            max="{{ data_maxima_html }}"
-            value="{{ data_hora }}"
-            required
-        >
+                <option value="fralda" {% if tipo_registro == "fralda" %}selected{% endif %}>
+                    Fralda
+                </option>
+            </select>
 
-        <br><br>
+            <!-- Campo para observações -->
+            <label for="notas">Observações:</label>
 
-        <!-- Seleção do tipo de registro -->
-        <label for="tipo_registro">Tipo de registro:</label>
-        <select id="tipo_registro" name="tipo_registro" required>
+            <textarea
+                id="notas"
+                name="notas"
+                rows="4"
+            >{{ notas }}</textarea>
 
-            <option value="">Selecione o tipo de registro</option>
-            <option value="alimentacao" {% if tipo_registro == "alimentacao" %}selected{% endif %}>Alimentação</option>
-            <option value="sono" {% if tipo_registro == "sono" %}selected{% endif %}>Sono</option>
-            <option value="banho" {% if tipo_registro == "banho" %}selected{% endif %}>Banho</option>
-            <option value="fralda" {% if tipo_registro == "fralda" %}selected{% endif %}>Fralda</option>
+            <!-- Envia os dados para a rota geral -->
+            <button type="submit" class="botao-login">Continuar</button>
 
-        </select>
+        </form>
 
-        <br><br>
+        <p class="rodape-formulario">
+            Pequenos cuidados, muito amor! 💙
+        </p>
 
-        <!-- Campo para observações -->
-        <label for="notas">Observações:</label>
-        <textarea
-            id="notas"
-            name="notas"
-            rows="4"
-            cols="40"
-        >{{ notas }}</textarea>
+        <!-- Retorna à página inicial -->
+        <a href="/" class="link-voltar">Voltar à página inicial</a>
 
-        <br><br>
+    </div>
 
-        <!-- Envia os dados para a rota geral -->
-        <button type="submit">Continuar</button>
+</section>
 
-    </form>
-
-    <br>
-
-    <!-- Retorna à página inicial -->
-    <a href="/">Voltar à página inicial</a>
-
-</body>
-</html>
+{% endblock %}

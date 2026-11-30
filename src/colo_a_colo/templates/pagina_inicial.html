@@ -1,79 +1,82 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% extends "base.html" %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block titulo %}
+    Início | Colo a Colo
+{% endblock %}
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Colo a Colo</title>
-</head>
-<body>
+{% block conteudo %}
 
-    <!-- Nome do sistema -->
+<section class="pagina-inicial">
+
+    <!-- Imagem principal da identidade visual -->
+    <img
+        src="{{ url_for('static', filename='imagens/identidade_colo_a_colo.png') }}"
+        alt="Identidade visual do Colo a Colo"
+        class="imagem-identidade"
+    >
+
+    <!-- Nome da aplicação -->
     <h1>Colo a Colo</h1>
 
-    <!--
-        Verifica se existe uma mensagem para apresentar.
-        Essa mensagem pode ser enviada pela rota do Flask,
-        por exemplo, após o login.
-    -->
-    {% if mensagem %}
-        <p>{{ mensagem }}</p>
-    {% endif %}
+    <!-- Primeira frase de apresentação -->
+    <p class="subtitulo">Cada cuidado é um gesto de amor</p>
 
-    <!-- Frase de apresentação do sistema -->
-    <p>Cada cuidado é um gesto de amor</p>
-
+    <!-- Linha decorativa -->
     <hr>
 
-    <p>Cuidar. Acompanhar. Organizar.</p>
+    <!-- Segunda frase de apresentação -->
+    <h2>Cuidar. Acompanhar. Organizar.</h2>
 
-    <!-- Menu principal do sistema -->
+    <!-- Frase complementar -->
+    <p>
+        Um espaço especial para acompanhar os pequenos momentos
+        e registrar os cuidados diários do seu bebê
+    </p>
+
+    <!-- Exibe uma mensagem, caso exista -->
+    {% if mensagem %}
+        <p class="mensagem">{{ mensagem }}</p>
+    {% endif %}
+
+    <!-- Opções de navegação conforme o estado da sessão -->
     <ul>
 
-        <!--
-            Verifica se existe um ID de cuidador na sessão.
-            Se existir, significa que o cuidador está autenticado.
-        -->
         {% if session.get("id_cuidador") %}
 
-            <!-- Opções disponíveis após o login -->
+            <li>
+                <a href="/novo/bebe">👶 Cadastrar bebê</a>
+            </li>
 
-            <!-- Permite cadastrar um bebê -->
-            <li><a href="/novo/bebe">Registrar Bebê</a></li>
+            <li>
+                <a href="/consultar/bebes">💙 Consultar bebês</a>
+            </li>
 
-            <!-- Permite consultar os bebês cadastrados -->
-            <li><a href="/consultar/bebes">Consultar Bebês</a></li>
+            <li>
+                <a href="/adicionar/rotina">📋 Adicionar rotina</a>
+            </li>
 
-            <!-- Direciona para o menu de registro das rotinas -->
-            <li><a href="/adicionar/rotina">Adicionar Rotina</a></li>
+            <li>
+                <a href="/consultar/historico">📖 Consultar histórico</a>
+            </li>
 
-            <!-- Direciona para buscar o histórico dos registros das rotinas -->
-            <li><a href="/consultar/historico">Consultar histórico</a></li>
-
-            <!-- Permite encerrar a sessão do cuidador -->
-            <li><a href="/logout">Encerrar Sessão</a></li>
+            <li>
+                <a href="/logout">🚪 Sair</a>
+            </li>
 
         {% else %}
 
-            <!--
-                Se não existir um ID de cuidador na sessão,
-                apresenta somente as opções disponíveis
-                para quem ainda não fez login.
-            -->
+            <li>
+                <a href="/login">🔐 Entrar</a>
+            </li>
 
-            <!-- Direciona para a página de login -->
-            <li><a href="/login">Iniciar Sessão</a></li>
-
-            <!-- Permite cadastrar um novo cuidador -->
-            <li><a href="/novo/cuidador">Registrar Cuidador</a></li>
+            <li>
+                <a href="/novo/cuidador">💙 Cadastrar cuidador</a>
+            </li>
 
         {% endif %}
 
     </ul>
 
-</body>
-</html>
+</section>
+
+{% endblock %}
