@@ -1,19 +1,26 @@
-<!-- macro é o recurso do Jinja que usamos dentro do arquivo para reutilizar o código -->
+<!-- Macro reutilizável para criar campos com botão de limpeza -->
 {% macro campo_com_limpeza(id_campo, descricao="Limpar campo") %}
-    <div class="campo-com-limpeza">
+
+    <!-- Mantém o campo e o botão na mesma linha -->
+    <div
+        class="campo-com-limpeza"
+        style="display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; width: 100%;"
+    >
 
         <!-- Insere o campo HTML enviado pela chamada da macro -->
         {{ caller() }}
 
-        <!-- Cria o botão responsável por limpar o campo -->
+        <!-- Botão responsável por limpar o campo -->
         <button
             type="button"
             class="botao-limpar"
             data-limpar="{{ id_campo }}"
             aria-label="{{ descricao }}"
+            style="flex: 0 0 38px; width: 38px; min-width: 38px; height: 38px; min-height: 38px; margin: 0 0 20px; padding: 0;"
         >
             X
         </button>
 
     </div>
+
 {% endmacro %}

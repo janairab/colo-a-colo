@@ -1,148 +1,140 @@
+{% extends "base.html" %}
+
 {% from "componentes/botoes_limpar.html" import campo_com_limpeza %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% block titulo %}Registrar Sono | Colo a Colo{% endblock %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block conteudo %}
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Registrar Sono | Colo a Colo</title>
+<section class="pagina-login">
 
-    <!-- Carrega o CSS dos botões de limpar -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='botoes_limpar.css') }}"
-    >
-</head>
+    <div class="cartao-login">
 
-<body>
+        <!-- Título oficial da página -->
+        <h1 class="texto-login">Shhh... É hora de dormir 🌙</h1>
 
-    <!-- Título da página -->
-    <h1>Registrar Sono</h1>
+        <h2>Registrar sono</h2>
 
-    <!-- Apresenta a mensagem de erro, caso exista -->
-    {% if erro %}
-        <p role="alert">{{ erro }}</p>
-    {% endif %}
+        <!-- Apresenta a mensagem de erro, caso exista -->
+        {% if erro %}
+            <p class="mensagem-erro" role="alert">{{ erro }}</p>
+        {% endif %}
 
-    <!-- Formulário para registrar o sono do bebê -->
-    <form method="POST" action="/novo/sono">
+        <!-- Formulário para registrar o sono do bebê -->
+        <form method="POST" action="/novo/sono">
 
-        <!-- Seleção do bebê -->
-        <label for="id_bebe">Bebê:</label>
-        <br>
+            <!-- Seleção do bebê -->
+            <label for="id_bebe">Bebê:</label>
 
-        <select id="id_bebe" name="id_bebe" required>
-            <option value="">Selecione o bebê</option>
+            <select id="id_bebe" name="id_bebe" required>
+                <option value="">Selecione o bebê</option>
 
-            <!-- Percorre a lista de bebês recebida do Flask -->
-            {% for bebe in bebes %}
-                <option
-                    value="{{ bebe[0] }}"
-                    {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
+                <!-- Percorre a lista de bebês recebida do Flask -->
+                {% for bebe in bebes %}
+                    <option
+                        value="{{ bebe[0] }}"
+                        {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
+                    >
+                        {{ bebe[1] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <!-- Data e hora em que o bebê começou a dormir -->
+            <label for="data_hora">Início do sono:</label>
+
+            {% call campo_com_limpeza("data_hora", "Limpar início do sono") %}
+                <input
+                    type="datetime-local"
+                    id="data_hora"
+                    name="data_hora"
+                    value="{{ data_hora or '' }}"
+                    min="{{ data_minima_html }}"
+                    max="{{ data_maxima_html }}"
+                    required
                 >
-                    {{ bebe[1] }}
-                </option>
-            {% endfor %}
-        </select>
+            {% endcall %}
 
-        <br><br>
+            <!-- Data e hora em que o bebê acordou -->
+            <label for="fim_sono">Término do sono:</label>
 
-        <!-- Data e hora em que o bebê começou a dormir -->
-        <label for="data_hora">Início do sono:</label>
-        <br>
+            {% call campo_com_limpeza("fim_sono", "Limpar término do sono") %}
+                <input
+                    type="datetime-local"
+                    id="fim_sono"
+                    name="fim_sono"
+                    value="{{ fim_sono or '' }}"
+                    min="{{ data_minima_html }}"
+                    max="{{ data_maxima_html }}"
+                >
+            {% endcall %}
 
-        {% call campo_com_limpeza("data_hora", "Limpar início do sono") %}
-            <input
-                type="datetime-local"
-                id="data_hora"
-                name="data_hora"
-                value="{{ data_hora or '' }}"
-                min="{{ data_minima_html }}"
-                max="{{ data_maxima_html }}"
-                required
-            >
-        {% endcall %}
+            <!-- Campo opcional para observações -->
+            <label for="notas">Observações:</label>
 
-        <br><br>
+            {% call campo_com_limpeza("notas", "Limpar observações") %}
+                <textarea
+                    id="notas"
+                    name="notas"
+                    rows="3"
+                    placeholder="Adicione alguma observação..."
+                >{{ notas or '' }}</textarea>
+            {% endcall %}
 
-        <!-- Data e hora em que o bebê acordou -->
-        <label for="fim_sono">Término do sono:</label>
-        <br>
+            <!-- Envia os dados do formulário -->
+            <button type="submit" class="botao-login">Salvar</button>
 
-        {% call campo_com_limpeza("fim_sono", "Limpar término do sono") %}
-            <input
-                type="datetime-local"
-                id="fim_sono"
-                name="fim_sono"
-                value="{{ fim_sono or '' }}"
-                min="{{ data_minima_html }}"
-                max="{{ data_maxima_html }}"
-            >
-        {% endcall %}
+        </form>
 
-        <br><br>
-
-        <!-- Campo opcional para observações -->
-        <label for="notas">Observações:</label>
-        <br>
-
-        {% call campo_com_limpeza("notas", "Limpar observações") %}
-            <textarea
-                id="notas"
-                name="notas"
-                rows="3"
-                placeholder="Adicione alguma observação..."
-            >{{ notas or '' }}</textarea>
-        {% endcall %}
-
-        <br><br>
-
-        <!-- Envia os dados do formulário -->
-        <button type="submit">Salvar</button>
+        <p class="rodape-formulario">
+            Um soninho cheio de carinho 💙
+        </p>
 
         <!-- Retorna à página inicial -->
-        <p><a href="/">Voltar à página inicial</a></p>
+        <a href="/" class="link-voltar">Voltar à página inicial</a>
 
-    </form>
+    </div>
 
-    <!-- Atualiza o término automaticamente e remove mensagens de erro -->
-    <script>
-        // Obtém os campos do formulário
-        const inicioSono = document.getElementById("data_hora");
-        const fimSono = document.getElementById("fim_sono");
-        const formulario = document.querySelector("form");
-        const mensagemErro = document.querySelector("[role='alert']");
+</section>
 
-        // Preenche o término com o início quando estiver vazio
-        if (!fimSono.value) {
+{% endblock %}
+
+{% block scripts %}
+
+<!-- Atualiza o término automaticamente e remove mensagens de erro -->
+<script>
+    // Obtém os campos do formulário
+    const inicioSono = document.getElementById("data_hora");
+    const fimSono = document.getElementById("fim_sono");
+    const formulario = document.querySelector("form");
+    const mensagemErro = document.querySelector("[role='alert']");
+
+    // Preenche o término com o início quando estiver vazio
+    if (!fimSono.value) {
+        fimSono.value = inicioSono.value;
+    }
+
+    // Atualiza o término quando o início é alterado
+    inicioSono.addEventListener("change", function () {
+        if (!fimSono.dataset.alterado) {
             fimSono.value = inicioSono.value;
         }
+    });
 
-        // Atualiza o término quando o início é alterado
-        inicioSono.addEventListener("change", function () {
-            if (!fimSono.dataset.alterado) {
-                fimSono.value = inicioSono.value;
-            }
-        });
+    // Identifica quando o término é alterado manualmente
+    fimSono.addEventListener("input", function () {
+        fimSono.dataset.alterado = "true";
+    });
 
-        // Identifica quando o término é alterado manualmente
-        fimSono.addEventListener("input", function () {
-            fimSono.dataset.alterado = "true";
-        });
+    // Remove a mensagem de erro quando algum campo é alterado
+    formulario.addEventListener("input", function () {
+        if (mensagemErro) {
+            mensagemErro.remove();
+        }
+    });
+</script>
 
-        // Remove a mensagem de erro quando algum campo é alterado
-        formulario.addEventListener("input", function () {
-            if (mensagemErro) mensagemErro.remove();
-        });
-    </script>
+<!-- Carrega o JavaScript dos botões de limpar -->
+<script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
 
-    <!-- Carrega o JavaScript dos botões de limpar -->
-    <script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

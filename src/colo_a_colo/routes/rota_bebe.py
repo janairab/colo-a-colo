@@ -1,3 +1,4 @@
+from datetime import date
 from flask import Blueprint, request, session, redirect, url_for, render_template
 
 from colo_a_colo.database import get_db
@@ -17,6 +18,9 @@ def novo_bebe():
     if "id_cuidador" not in session:
         return redirect(url_for("cuidador.iniciar_sessao"))
 
+    # Obtém a data atual para limitar o campo de nascimento
+    hoje = date.today().isoformat()
+
     # Verifica se o formulário foi enviado
     if request.method == "POST":
 
@@ -27,7 +31,40 @@ def novo_bebe():
 
         # Verifica se todos os campos obrigatórios foram preenchidos
         if not nome or not genero or not data_nascimento:
-            return "Preencha todos os campos", 400
+            return render_template(
+                "bebe.html",
+                erro="Preencha todos os campos obrigatórios.",
+                hoje=hoje
+            )
+
+        # Verifica se o gênero corresponde a uma opção permitida
+        if genero not in ("Feminino", "Masculino"):
+            return render_template(
+                "bebe.html",
+                erro="Selecione um gênero válido.",
+                hoje=hoje
+            )
+
+        # Verifica se a data de nascimento é válida
+        try:
+            data_nascimento_convertida = date.fromisoformat(
+                data_nascimento
+            )
+
+        except ValueError:
+            return render_template(
+                "bebe.html",
+                erro="Informe uma data de nascimento válida.",
+                hoje=hoje
+            )
+
+        # Impede o cadastro de uma data futura
+        if data_nascimento_convertida > date.today():
+            return render_template(
+                "bebe.html",
+                erro="A data de nascimento não pode ser futura.",
+                hoje=hoje
+            )
 
         # Obtém o ID do cuidador que iniciou sessão
         id_cuidador = session["id_cuidador"]
@@ -38,7 +75,11 @@ def novo_bebe():
         try:
             # Chama o método da classe Bebe para guardar os dados
             Bebe.registrar_bebe(
-                conn, nome, genero, data_nascimento, id_cuidador
+                conn,
+                nome,
+                genero,
+                data_nascimento,
+                id_cuidador
             )
 
         finally:
@@ -49,8 +90,10 @@ def novo_bebe():
         return render_template("bebe_sucesso.html")
 
     # Apresenta o formulário quando a página é acessada pelo método GET
-    return render_template("bebe.html")
-
+    return render_template(
+        "bebe.html",
+        hoje=hoje
+    )
 
 # Define a rota responsável pela consulta dos bebês do cuidador
 @bebe_bp.route("/consultar/bebes", methods=["GET"])
@@ -66,28 +109,15 @@ def consultar_bebes():
     try:
         # Consulta apenas os bebês pertencentes ao cuidador autenticado
         bebes = Bebe.consultar_bebes(
-            conn, session["id_cuidador"]
+            conn,
+            session["id_cuidador"]
         )
 
-        # Inicializa a lista que apresentará os nomes dos bebês
-        lista_bebes = ""
-
-        # Percorre os bebês encontrados na consulta
-        for bebe in bebes:
-            lista_bebes += f"<li>{bebe[1]}</li>"
-
-        # Apresenta uma mensagem caso não existam bebês cadastrados
-        if not bebes:
-            lista_bebes = "<li>Nenhum bebê cadastrado!</li>"
-
-        # Apresenta a lista de bebês no navegador
-        return f"""
-        <h1>Meus bebês</h1>
-        <ul>
-            {lista_bebes}
-        </ul>
-        <a href="/">Voltar à página inicial</a>
-        """
+        # Apresenta os bebês através de um template HTML
+        return render_template(
+            "consultar_bebes.html",
+            bebes=bebes
+        )
 
     finally:
         # Fecha a conexão após a consulta

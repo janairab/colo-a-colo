@@ -1,125 +1,127 @@
+{% extends "base.html" %}
 {% from "componentes/botoes_limpar.html" import campo_com_limpeza %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% block titulo %}Registrar Fralda | Colo a Colo{% endblock %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block conteudo %}
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Registrar Fralda | Colo a Colo</title>
+<section class="pagina-login">
+    <div class="cartao-login">
 
-    <!-- Carrega o CSS compartilhado dos botões de limpar -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='botoes_limpar.css') }}"
-    >
-</head>
+        <!-- Título oficial da página -->
+        <h1>Troca feita, missão cumprida! 🧷</h1>
 
-<body>
+        <h2>Registrar troca de fralda</h2>
 
-    <!-- Título da página -->
-    <h1>Registrar Troca de Fralda</h1>
+        <p class="texto-login">
+            Mais um cuidado cheio de carinho com o seu bebê!
+        </p>
 
-    <!-- Apresenta a mensagem de erro, caso exista -->
-    {% if erro %}
-        <p role="alert">{{ erro }}</p>
-    {% endif %}
+        <!-- Mensagem de erro -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-    <!-- Formulário para registrar a troca de fralda do bebê -->
-    <form method="POST" action="/novo/fralda">
+        <!-- Formulário de fralda -->
+        <form method="POST" action="/novo/fralda">
 
-        <!-- Seleção do bebê -->
-        <label for="id_bebe">Bebê:</label>
-        <br>
+            <!-- Seleção do bebê -->
+            <label for="id_bebe">Bebê:</label>
 
-        <select id="id_bebe" name="id_bebe" required>
-            <option value="">Selecione o bebê</option>
+            <select id="id_bebe" name="id_bebe" required>
+                <option value="">Selecione o bebê</option>
 
-            <!-- Percorre a lista de bebês recebida do Flask -->
-            {% for bebe in bebes %}
-                <option
-                    value="{{ bebe[0] }}"
-                    {% if id_bebe|string == bebe[0]|string %}selected{% endif %}
+                {% for bebe in bebes %}
+                    <option
+                        value="{{ bebe[0] }}"
+                        {% if id_bebe|string == bebe[0]|string %}selected{% endif %}
+                    >
+                        {{ bebe[1] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <!-- Data e hora -->
+            <label for="data_hora">Data e hora:</label>
+
+            {% call campo_com_limpeza("data_hora", "Limpar data e hora") %}
+                <input
+                    type="datetime-local"
+                    id="data_hora"
+                    name="data_hora"
+                    value="{{ data_hora or '' }}"
+                    min="{{ data_minima_html }}"
+                    max="{{ data_maxima_html }}"
+                    required
                 >
-                    {{ bebe[1] }}
-                </option>
-            {% endfor %}
-        </select>
+            {% endcall %}
 
-        <br><br>
+                        <!-- Tipos de eliminação -->
+            <fieldset class="opcoes-eliminacao">
 
-        <!-- Data e hora em que ocorreu a troca da fralda -->
-        <label for="data_hora">Data e hora:</label>
-        <br>
+                <legend>O que havia na fralda? 🧷</legend>
 
-        {% call campo_com_limpeza("data_hora", "Limpar data e hora") %}
-            <input
-                type="datetime-local"
-                id="data_hora"
-                name="data_hora"
-                value="{{ data_hora or '' }}"
-                min="{{ data_minima_html }}"
-                max="{{ data_maxima_html }}"
-                required
-            >
-        {% endcall %}
+                <!-- Opção Xixi -->
+                <div class="opcao-eliminacao">
+                    <input
+                        type="checkbox"
+                        id="xixi"
+                        name="tipo_eliminacao"
+                        value="xixi"
+                        {% if "xixi" in tipos_eliminacao %}checked{% endif %}
+                    >
+                    <label for="xixi">Xixi 💧</label>
+                </div>
 
-        <!-- Seleção do que foi encontrado na fralda -->
-        <p>O que havia na fralda?</p>
+                <!-- Opção Cocô -->
+                <div class="opcao-eliminacao">
+                    <input
+                        type="checkbox"
+                        id="coco"
+                        name="tipo_eliminacao"
+                        value="coco"
+                        {% if "coco" in tipos_eliminacao %}checked{% endif %}
+                    >
+                    <label for="coco">Cocô 💩</label>
+                </div>
 
-        <!-- Permite selecionar xixi -->
-        <input
-            type="checkbox"
-            id="xixi"
-            name="tipo_eliminacao"
-            value="xixi"
-            {% if "xixi" in tipos_eliminacao %}checked{% endif %}
-        >
-        <label for="xixi">Xixi</label>
+            </fieldset>
 
-        <br>
+            <!-- Observações -->
+            <label for="notas">Observações:</label>
 
-        <!-- Permite selecionar cocô -->
-        <input
-            type="checkbox"
-            id="coco"
-            name="tipo_eliminacao"
-            value="coco"
-            {% if "coco" in tipos_eliminacao %}checked{% endif %}
-        >
-        <label for="coco">Cocô</label>
+            {% call campo_com_limpeza("notas", "Limpar observações") %}
+                <textarea
+                    id="notas"
+                    name="notas"
+                    rows="3"
+                    placeholder="Adicione alguma observação..."
+                >{{ notas or '' }}</textarea>
+            {% endcall %}
 
-        <br><br>
+            <!-- Botão de envio -->
+            <button type="submit" class="botao-login">
+                Salvar registro 🧷
+            </button>
 
-        <!-- Campo opcional para observações -->
-        <label for="notas">Observações:</label>
-        <br>
+        </form>
 
-        {% call campo_com_limpeza("notas", "Limpar observações") %}
-            <textarea
-                id="notas"
-                name="notas"
-                rows="3"
-                placeholder="Adicione alguma observação..."
-            >{{ notas or '' }}</textarea>
-        {% endcall %}
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
 
-        <br><br>
+        <!-- Rodapé oficial da página -->
+        <p class="rodape-formulario">
+            Colinho, carinho e fraldinha limpa! 💙
+        </p>
 
-        <!-- Envia os dados do formulário -->
-        <button type="submit">Salvar</button>
+    </div>
+</section>
 
-        <!-- Retorna à página inicial -->
-        <p><a href="/">Voltar à página inicial</a></p>
+{% endblock %}
 
-    </form>
-
-    <!-- Carrega o JavaScript compartilhado dos botões de limpar -->
-    <script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
-
-</body>
-</html>
+{% block scripts %}
+<script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
+{% endblock %}

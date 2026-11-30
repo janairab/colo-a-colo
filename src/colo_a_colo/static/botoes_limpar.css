@@ -1,30 +1,45 @@
-
-/* Organiza o campo e o botão de limpar na mesma linha */
-.campo-com-limpeza {
+/* Organiza o campo e o botão na mesma linha */
+.cartao-login .campo-com-limpeza {
     display: flex;
+    flex-flow: row nowrap;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    width: 100%;
 }
 
-/* Define o tamanho e a aparência do botão de limpar */
-.botao-limpar {
+/* Campo ocupa o espaço disponível */
+.cartao-login .campo-com-limpeza input,
+.cartao-login .campo-com-limpeza select,
+.cartao-login .campo-com-limpeza textarea {
+    display: block;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    margin: 0 0 20px;
+}
+
+/* Botão de limpeza permanece ao lado do campo */
+.cartao-login .campo-com-limpeza .botao-limpar {
     display: flex;
+    flex: 0 0 38px;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    background: #f0f0f0;
-    color: #777;
-    font-size: 16px;
-    font-weight: bold;
-    width: 28px;
-    height: 28px;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    margin: 0 0 20px;
     padding: 0;
+    border: 1px solid var(--azul-claro);
+    border-radius: 8px;
+    background-color: var(--azul-suave);
+    color: var(--azul-escuro);
+    font-size: 15px;
+    cursor: pointer;
 }
 
-/* Destaca o botão quando o cursor passa sobre ele */
-.botao-limpar:hover {
-    color: #d33;
-    border-color: #d33;
+/* Efeito ao passar o rato */
+.cartao-login .campo-com-limpeza .botao-limpar:hover {
+    background-color: var(--azul-claro);
+    border-color: var(--azul-principal);
+    transform: none;
 }

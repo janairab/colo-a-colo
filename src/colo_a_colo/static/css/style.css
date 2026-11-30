@@ -1,0 +1,822 @@
+/* ==================================================
+   IDENTIDADE VISUAL
+   ================================================== */
+
+/* Configurações gerais de todos os elementos */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Variáveis com as cores principais da aplicação */
+:root {
+    /* Duas frases abaixo da logo principal */
+    --azul-principal: #6b9fc5;
+
+    /* Rodapé, cabeçalho, frase grande */
+    --azul-escuro: #315b7d;
+
+    /* Barra rodapé */
+    --azul-claro: #dceefa;
+
+    /* Balão dos botões da tela principal */
+    --azul-suave: #eef7fc;
+
+    --branco: #ffffff;
+    --fundo: #75a5e2;
+    --texto: #405467;
+    --texto-suave: #718096;
+    --verde-suave: #e5f4e8;
+    --verde-texto: #32633c;
+    --borda: #1721e2e1;
+    --sombra: 0 4px 18px rgba(49, 91, 125, 0.08);
+}
+
+/* Configurações do corpo da página */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: var(--fundo);
+    background-image: url("../imagens/fundo_projeto.png");
+    background-repeat: repeat;
+    background-position: center;
+    background-size: 650px auto;
+    background-attachment: fixed;
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* ==================================================
+   CABEÇALHO
+   ================================================== */
+
+/* Faixa superior da aplicação */
+.cabecalho-principal {
+    background-color: var(--branco);
+    border-bottom: 3px solid var(--azul-claro);
+    box-shadow: var(--sombra);
+}
+
+/* Organiza a identidade visual à esquerda e o menu à direita */
+.cabecalho {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 105px;
+    margin: auto;
+    padding: 15px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* Nome e identidade visual no cabeçalho */
+.logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--fundo);
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Imagem da identidade visual à esquerda do nome */
+.logo-imagem {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+/* Menu principal */
+.menu-principal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Botões do cabeçalho */
+.menu-principal a {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.menu-principal a:hover {
+    background-color: var(--azul-principal);
+    color: var(--branco);
+}
+
+/* Destaque do link para sair da conta */
+.menu-principal .link-sair {
+    color: #a45b68;
+}
+
+/* ==================================================
+   CONTEÚDO PRINCIPAL
+   ================================================== */
+
+/* Área principal compartilhada pelas páginas */
+.conteudo {
+    width: calc(100% - 32px);
+    max-width: 1100px;
+    flex: 1;
+    margin: 35px auto;
+    padding: 35px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+/* Títulos principais */
+h1 {
+    margin-bottom: 8px;
+    color: var(--azul-escuro);
+    font-size: 29px;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Subtítulos */
+h2 {
+    margin-bottom: 24px;
+    color: var(--azul-principal);
+    font-size: 21px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Títulos secundários */
+h3 {
+    margin-bottom: 12px;
+    color: var(--azul-escuro);
+    font-size: 18px;
+}
+
+/* Parágrafos */
+p {
+    margin-bottom: 12px;
+}
+
+/* ==================================================
+   FORMULÁRIOS
+   ================================================== */
+
+/* Organiza os formulários */
+form {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+/* Rótulos dos campos */
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--azul-escuro);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Campos de texto, números, datas e horários */
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 43px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Área de texto */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Destaque ao selecionar um campo */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(107, 159, 197, 0.15);
+}
+
+/* Campos desativados */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: var(--azul-suave);
+    cursor: not-allowed;
+}
+
+/* ==================================================
+   BOTÕES
+   ================================================== */
+
+/* Aparência geral dos botões */
+button,
+.botao,
+input[type="submit"] {
+    display: inline-block;
+    min-height: 42px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--azul-principal);
+    color: var(--branco);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Efeito ao passar o cursor sobre os botões */
+button:hover,
+.botao:hover,
+input[type="submit"]:hover {
+    background-color: var(--azul-escuro);
+    transform: translateY(-1px);
+}
+
+/* Botões secundários */
+.botao-secundario {
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+}
+
+/* Efeito dos botões secundários */
+.botao-secundario:hover {
+    background-color: #c5e1f2;
+    color: var(--azul-escuro);
+}
+
+/* ==================================================
+   MENSAGENS
+   ================================================== */
+
+/* Mensagens de sucesso */
+.mensagem {
+    margin: 15px 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background-color: var(--verde-suave);
+    color: var(--verde-texto);
+}
+
+/* Mensagens de erro */
+.erro,
+.mensagem-erro {
+    margin: 15px 0;
+    padding: 13px 16px;
+    border: 1px solid #f1caca;
+    border-radius: 9px;
+    background-color: #fff0f0;
+    color: #a33b3b;
+}
+
+/* ==================================================
+   RODAPÉS
+   ================================================== */
+
+/* Rodapé geral da aplicação */
+.rodape-principal {
+    margin-top: auto;
+    padding: 22px 15px;
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    text-align: center;
+}
+
+/* Frase do rodapé com fonte cursiva */
+.rodape-principal p {
+    margin-bottom: 0;
+    color: var(--fundo);
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Rodapé carinhoso dos formulários */
+.rodape-formulario {
+    margin: 30px auto 5px;
+    padding: 15px;
+    border-top: 1px solid var(--azul-claro);
+    color: var(--azul-principal);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ==================================================
+   PÁGINA INICIAL
+   ================================================== */
+
+/* Organização da página inicial */
+.pagina-inicial {
+    padding: 20px 10px;
+    text-align: center;
+}
+
+/* Nome Colo a Colo com fonte cursiva */
+.pagina-inicial h1 {
+    margin-bottom: 12px;
+    color: var(--fundo);
+    font-family: 'Dancing Script', cursive;
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Imagem principal da identidade visual */
+.imagem-identidade {
+    display: block;
+    width: 250px;
+    height: auto;
+    margin: 15px auto 10px;
+    object-fit: contain;
+}
+
+/* Duas frases principais com o mesmo estilo */
+.pagina-inicial .subtitulo,
+.pagina-inicial h2 {
+    margin: 7px 0;
+    color: var(--azul-principal);
+    font-size: 21px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Linha decorativa */
+.pagina-inicial hr {
+    width: 280px;
+    margin: 9px auto;
+    border: none;
+    border-top: 2px solid var(--azul-claro);
+}
+
+/* Frase complementar com fonte Dancing Script */
+.pagina-inicial > p:not(.subtitulo):not(.mensagem) {
+    max-width: 750px;
+    margin: 28px auto 18px;
+    color: var(--fundo);
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Lista de opções da página inicial */
+.pagina-inicial ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Itens da lista */
+.pagina-inicial li {
+    margin: 0;
+}
+
+/* Links da página inicial */
+.pagina-inicial li a {
+    display: block;
+    min-width: 210px;
+    padding: 14px 20px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 10px;
+    background-color: var(--azul-suave);
+    color: var(--azul-escuro);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Efeito dos links da página inicial */
+.pagina-inicial li a:hover {
+    background-color: var(--azul-claro);
+    transform: translateY(-2px);
+}
+
+/* ==================================================
+   TABELAS
+   ================================================== */
+
+/* Estrutura das tabelas */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+/* Células das tabelas */
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+}
+
+/* Cabeçalho das tabelas */
+th {
+    background-color: var(--azul-suave);
+    color: var(--azul-escuro);
+}
+
+/* ==================================================
+   PÁGINAS DE LOGIN E CADASTRO
+   ================================================== */
+
+/* Centraliza o cartão de login ou cadastro */
+.pagina-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+}
+
+/* Cartão branco que envolve o formulário */
+.cartao-login {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px 40px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 18px;
+    background-color: var(--branco);
+    box-shadow: 0 5px 22px rgba(49, 91, 125, 0.10);
+    text-align: center;
+}
+
+/* Título principal do cartão */
+.cartao-login h1 {
+    margin-bottom: 10px;
+    color: var(--azul-escuro);
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+}
+
+/* Subtítulo do cartão */
+.cartao-login h2 {
+    margin-bottom: 12px;
+    color: var(--azul-principal);
+    font-size: 25px;
+}
+
+/* Texto de apresentação do formulário */
+.texto-login {
+    max-width: 410px;
+    margin: 0 auto 25px;
+    color: var(--texto-suave);
+    font-size: 19px;
+}
+
+/* Formulário dentro do cartão */
+.cartao-login form {
+    max-width: 100%;
+    margin: 25px auto;
+    text-align: left;
+}
+
+/* Campos dos formulários de login e cadastro */
+.cartao-login input,
+.cartao-login select,
+.cartao-login textarea {
+    min-height: 48px;
+    margin-bottom: 20px;
+    padding: 10px 12px;
+    border: 1px solid #c9ddeb;
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+/* Botão principal dos formulários */
+.cartao-login .botao-login {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    border-radius: 9px;
+    background-color: var(--azul-principal);
+    color: var(--branco);
+    font-size: 16px;
+}
+
+/* Efeito ao passar o cursor sobre o botão */
+.cartao-login .botao-login:hover {
+    background-color: var(--azul-escuro);
+}
+
+/* Texto com ligação para o cadastro ou login */
+.texto-cadastro {
+    margin-top: 20px;
+    color: var(--texto);
+    font-size: 16px;
+}
+
+/* Ligação dentro do texto de cadastro */
+.texto-cadastro a {
+    color: var(--azul-escuro);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Efeito ao passar o cursor sobre a ligação */
+.texto-cadastro a:hover {
+    text-decoration: underline;
+}
+
+/* Ligação para voltar a outra página */
+.link-voltar {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--azul-principal);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Efeito ao passar o cursor sobre a ligação */
+.link-voltar:hover {
+    color: var(--azul-escuro);
+    text-decoration: underline;
+}
+
+/* Rodapé carinhoso dentro do cartão */
+.cartao-login .rodape-formulario {
+    margin-top: 25px;
+    margin-bottom: 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 21px;
+}
+
+/* ==================================================
+   ADAPTAÇÃO PARA CELULARES
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    /* Centraliza e empilha os elementos do cabeçalho */
+    .cabecalho {
+        padding: 15px 10px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* Ajusta o nome no cabeçalho */
+    .logo {
+        font-size: 34px;
+    }
+
+    /* Ajusta a imagem ao lado do nome */
+    .logo-imagem {
+        width: 58px;
+        height: 58px;
+    }
+
+    /* Centraliza e organiza os links do menu */
+    .menu-principal {
+        width: 100%;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    /* Mantém todos os títulos do menu com o mesmo tamanho */
+    .menu-principal a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    /* Reduz os espaços do conteúdo */
+    .conteudo {
+        width: calc(100% - 20px);
+        margin: 15px auto;
+        padding: 20px 15px;
+    }
+
+    /* Ajusta os títulos gerais */
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    /* Ajusta o nome cursivo na página inicial */
+    .pagina-inicial h1 {
+        font-size: 43px;
+    }
+
+    /* Ajusta o tamanho da imagem central */
+    .imagem-identidade {
+        width: 190px;
+    }
+
+    /* Mantém as duas frases próximas e proporcionais */
+    .pagina-inicial .subtitulo,
+    .pagina-inicial h2 {
+        margin: 6px 0;
+        font-size: 19px;
+        font-weight: 600;
+    }
+
+    /* Ajusta a frase complementar */
+    .pagina-inicial > p:not(.subtitulo):not(.mensagem) {
+        margin-top: 23px;
+        font-size: 22px;
+    }
+
+    /* Ajusta o rodapé em telas pequenas */
+    .rodape-principal p {
+        font-size: 24px;
+    }
+
+    /* Permite rolagem horizontal em tabelas largas */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    /* Ajusta os links da página inicial */
+    .pagina-inicial li a {
+        width: 100%;
+    }
+
+    /* Ajusta o cartão de login e cadastro */
+    .cartao-login {
+        padding: 25px 18px;
+    }
+
+    /* Ajusta o título do cartão */
+    .cartao-login h1 {
+        font-size: 31px;
+    }
+
+    /* Ajusta o texto de apresentação */
+    .texto-login {
+        font-size: 14px;
+    }
+
+    /* Ajusta o rodapé dos formulários */
+    .cartao-login .rodape-formulario {
+        font-size: 19px;
+    }
+
+    /* /* ==================================================
+   CORREÇÃO DAS CAIXAS Xixi E Cocô
+   ================================================== */
+
+/* Mantém cada opção em uma única linha */
+.cartao-login .opcoes-eliminacao .opcao-eliminacao {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px;
+    width: 100%;
+    margin: 12px 0;
+}
+
+/* Impede que a caixa ocupe a largura toda */
+.cartao-login .opcoes-eliminacao input[type="checkbox"] {
+    display: inline-block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Mantém o nome ao lado da caixa */
+.cartao-login .opcoes-eliminacao label {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+
+/* ==================================================
+   PÁGINAS DE SUCESSO
+   ================================================== */
+
+/* Organiza e centraliza as ações disponíveis */
+.acoes-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+/* Remove o sublinhado do botão de cadastro */
+.acoes-sucesso .botao-login {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* Botão principal */
+.acoes-sucesso .botao-login {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Botão secundário */
+.botao-secundario {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid var(--azul-principal);
+    border-radius: 9px;
+    background-color: var(--azul-suave);
+    color: var(--azul-escuro);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.botao-secundario:hover {
+    background-color: var(--azul-claro);
+}
+
+}
+
+/* ==================================================
+   LISTA DE BEBÊS CADASTRADOS
+   ================================================== */
+
+/* Lista de bebês cadastrados */
+.lista-bebes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+/* Cartão individual de cada bebê */
+.item-bebe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1px solid var(--azul-claro);
+    border-radius: 10px;
+    background-color: var(--azul-suave);
+    color: var(--azul-escuro);
+    text-align: center;
+    font-size: 17px;
+}
+
+/* Tamanho dos corações */
+.item-bebe span {
+    font-size: 23px;
+}

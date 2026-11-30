@@ -1,54 +1,88 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<!-- Define o título da página -->
+{% block titulo %}
+    Entrar | Colo a Colo
+{% endblock %}
 
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+<!-- Conteúdo principal da página de login -->
+{% block conteudo %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="pagina-login">
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Iniciar sessão | Colo a Colo</title>
+    <!-- Cartão principal do formulário -->
+    <div class="cartao-login">
 
-</head>
-<body>
+        <!-- Título e apresentação -->
+        <h1>Que bom ter você aqui! 💙</h1>
 
-    <!-- Título principal da página -->
-    <h1>Iniciar sessão</h1>
+        <h2>Entre na sua conta</h2>
 
-    <!--
-        Verifica se existe uma mensagem de erro enviada pela rota.
-        Se existir, apresenta a mensagem ao usuário.
-    -->
-    {% if erro %}
-        <p>{{ erro }}</p>
-    {% endif %}
+        <p class="texto-login">
+            Acompanhe os pequenos momentos e continue registrando
+            os cuidados especiais do seu bebê.
+        </p>
 
-    <!--
-        Formulário de autenticação do cuidador.
-        O método POST envia os dados para a rota /login.
-    -->
-    <form method="POST" action="/login">
+        <!-- Apresenta a mensagem de erro, caso exista -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-        <!-- Campo para informar o email cadastrado -->
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-        <br><br>
+        <!-- Formulário de autenticação -->
+        <form method="POST" action="/login">
 
-        <!-- Campo para informar a senha do cuidador -->
-        <label for="password">Palavra-passe:</label>
-        <input type="password" id="password" name="password" required>
-        <br><br>
+            <!-- Campo de email -->
+            <label for="email">Email</label>
 
-        <!-- Envia os dados para o Flask realizar a autenticação -->
-        <button type="submit">Entrar</button>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ request.form.get('email', '') }}"
+                placeholder="Digite seu email"
+                autocomplete="email"
+                required
+            >
 
-    </form>
+            <!-- Campo de senha -->
+            <label for="password">Palavra-passe</label>
 
-    <!-- Retorna à página inicial -->
-    <p><a href="/">Voltar à página inicial</a></p>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Digite sua palavra-passe"
+                autocomplete="current-password"
+                required
+            >
 
-</body>
-</html>
+            <!-- Botão de entrada -->
+            <button type="submit" class="botao-login">
+                Entrar
+            </button>
+
+        </form>
+
+        <!-- Opção para criar uma conta -->
+        <p class="texto-cadastro">
+            Ainda não tem uma conta?
+            <a href="/novo/cuidador">Criar conta</a>
+        </p>
+
+        <!-- Retorno à página inicial -->
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <!-- Rodapé específico do formulário -->
+        <p class="rodape-formulario">
+            Cada cuidado é uma demonstração de amor! 
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

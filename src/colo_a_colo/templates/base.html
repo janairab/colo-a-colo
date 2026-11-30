@@ -1,0 +1,114 @@
+<!-- Estrutura principal compartilhada por todas as páginas do sistema -->
+<!DOCTYPE html>
+
+<!-- Define o idioma da aplicação -->
+<html lang="pt-BR">
+
+<head>
+    <!-- Permite utilizar acentos e caracteres especiais -->
+    <meta charset="UTF-8">
+
+    <!-- Adapta a página a diferentes tamanhos de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define o título apresentado na aba do navegador -->
+    <title>{% block titulo %}Colo a Colo{% endblock %}</title>
+
+    <!-- Prepara a conexão com o serviço de fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- Prepara a conexão segura com os arquivos das fontes -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Carrega a fonte cursiva Dancing Script -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Carrega o CSS principal da aplicação -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Carrega os estilos dos botões de limpeza dos formulários -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/botoes_limpar.css') }}">
+
+    <!-- Permite adicionar estilos específicos em outras páginas -->
+    {% block estilos %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Cabeçalho principal da aplicação -->
+    <header class="cabecalho-principal">
+
+        <div class="cabecalho">
+
+            <!-- Identidade visual do sistema -->
+            <a href="/" class="logo">
+
+                <!-- Imagem da identidade visual -->
+                <img
+                    src="{{ url_for('static', filename='imagens/identidade_colo_a_colo.png') }}"
+                    alt="Identidade visual do Colo a Colo"
+                    class="logo-imagem"
+                >
+
+                <!-- Nome da aplicação com fonte cursiva -->
+                Colo a Colo
+
+            </a>
+
+            <!-- Menu principal de navegação -->
+            <nav class="menu-principal" aria-label="Menu principal">
+
+                <a href="/">Início</a>
+
+                {% if session.get("id_cuidador") %}
+
+                    <a href="/novo/bebe">Cadastrar bebê</a>
+
+                    <a href="/consultar/bebes">Meus bebês</a>
+
+                    <a href="/adicionar/rotina">Rotina</a>
+
+                    <a href="/consultar/historico">Histórico</a>
+
+                    <a href="/logout" class="link-sair">Sair</a>
+
+                {% else %}
+
+                    <a href="/login">Entrar</a>
+
+                    <a href="/novo/cuidador">Criar conta</a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- Área destinada ao conteúdo de cada página -->
+    <main class="conteudo">
+
+        {% block conteudo %}
+        {% endblock %}
+
+    </main>
+
+    <!-- Rodapé geral da aplicação -->
+    <footer class="rodape-principal">
+
+        <p>Pequenos Momentos, Grandes Cuidados!</p>
+
+    </footer>
+
+    <!-- Permite carregar scripts específicos de outras páginas -->
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

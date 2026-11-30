@@ -93,13 +93,16 @@ class Bebe:
 
         """Consulta os bebês cadastrados por um Cuidador"""
 
+        # Cria o cursor para executar comandos SQL
         cursor = conn.cursor()
 
+        # Consulta os dados dos bebês pertencentes ao cuidador autenticado
         cursor.execute("""
-            SELECT id_bebe, nome
+            SELECT *
             FROM bebe
             WHERE id_cuidador = ?
             ORDER BY nome
         """, (id_cuidador,))
 
+        # Retorna os registros encontrados
         return cursor.fetchall()

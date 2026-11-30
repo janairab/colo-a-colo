@@ -1,37 +1,49 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+{% block titulo %}Cadastro concluído | Colo a Colo{% endblock %}
 
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% block conteudo %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="pagina-login">
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Cadastro concluído | Colo a Colo</title>
+    <div class="cartao-login">
 
-</head>
-<body>
+        <!-- Mensagem principal de confirmação -->
+        <h1>Oba! Mais um pequeno amor por aqui! 💙</h1>
 
-    <!-- Espaçamento antes da mensagem de confirmação -->
-    <br><br>
+        <h2>Bebê registrado com sucesso! 🧸</h2>
 
-    <!-- Informa que o cadastro do bebê foi concluído -->
-    <h1>Bebê registrado com sucesso!</h1>
-    <p>O cadastro está feito!</p>
+        <!-- Informação sobre a conclusão do cadastro -->
+        <p class="texto-login">
+            O cadastro foi concluído!
+            Agora você já pode acompanhar e registrar os pequenos momentos e cuidados do seu bebê.
+        </p>
 
-    <!-- Permite cadastrar outro bebê -->
-    <a href="/novo/bebe">Registrar outro bebê</a>
-    <br><br>
+        <!-- Ações disponíveis após o cadastro -->
+        <div class="acoes-sucesso">
 
-    <!-- Permite consultar os bebês cadastrados -->
-    <a href="/consultar/bebes">Consultar bebês</a>
-    <br><br>
+            <a href="/novo/bebe" class="botao-login">
+                Registrar outro bebê 👶
+            </a>
 
-    <!-- Retorna à página inicial -->
-    <a href="/">Voltar à página inicial</a>
+            <a href="/consultar/bebes" class="botao-secundario">
+                Consultar meus bebês
+            </a>
 
-</body>
-</html>
+        </div>
+
+        <!-- Retorno à página inicial -->
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <!-- Rodapé da confirmação -->
+        <p class="rodape-formulario">
+            Cada pequeno momento merece ser lembrado! 💙
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

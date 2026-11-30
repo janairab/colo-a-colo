@@ -1,59 +1,103 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<!-- Define o título da aba do navegador -->
+{% block titulo %}
+    Cadastrar bebê | Colo a Colo
+{% endblock %}
 
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+<!-- Conteúdo principal do cadastro -->
+{% block conteudo %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="pagina-login">
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Registrar bebê | Colo a Colo</title>
+    <div class="cartao-login">
 
-</head>
-<body>
+        <!-- Título principal -->
+        <h1>Um novo amor por aqui! 🧸</h1>
 
-    <!-- Título principal da página -->
-    <h1>Registrar bebê</h1>
+        <h2>Cadastro do bebê</h2>
 
-    <!--
-        Formulário para cadastrar um bebê.
-        O método POST envia os dados para a rota /novo/bebe.
-    -->
-    <form method="POST" action="/novo/bebe">
+        <p class="texto-login">
+            Vamos conhecer quem vai receber todo esse carinho?
+            Preencha os dados do seu pequeno.
+        </p>
 
-        <!-- Campo para informar o nome do bebê -->
-        <label for="nome">Nome do bebê:</label>
-        <input type="text" id="nome" name="nome" required>
-        <br><br>
+        <!-- Apresenta mensagens de erro, caso existam -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-        <!--
-            Campo de seleção do gênero.
-            A opção inicial não possui valor, obrigando
-            o usuário a escolher uma das opções disponíveis.
-        -->
-        <label for="genero">Gênero:</label>
-        <select id="genero" name="genero" required>
-            <option value="">Selecione</option>
-            <option value="Feminino">Feminino</option>
-            <option value="Masculino">Masculino</option>
-        </select>
-        <br><br>
+        <!-- Formulário de cadastro do bebê -->
+        <form method="POST" action="/novo/bebe">
 
-        <!-- Campo para informar a data de nascimento -->
-        <label for="data_nascimento">Data de nascimento:</label>
-        <input type="date" id="data_nascimento" name="data_nascimento" required>
-        <br><br>
+            <!-- Nome do bebê -->
+            <label for="nome">Nome do bebê</label>
 
-        <!-- Envia os dados do formulário para o Flask -->
-        <button type="submit">Registrar Bebê</button>
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                value="{{ request.form.get('nome', '') }}"
+                placeholder="Digite o nome do bebê"
+                required
+            >
 
-    </form>
+            <!-- Seleção do gênero -->
+            <label for="genero">Gênero</label>
 
-    <!-- Retorna à página inicial -->
-    <p><a href="/">Voltar à página inicial</a></p>
+            <select id="genero" name="genero" required>
 
-</body>
-</html>
+                <option value="">Selecione</option>
+
+                <option
+                    value="Feminino"
+                    {% if request.form.get('genero') == 'Feminino' %}selected{% endif %}
+                >
+                    Feminino
+                </option>
+
+                <option
+                    value="Masculino"
+                    {% if request.form.get('genero') == 'Masculino' %}selected{% endif %}
+                >
+                    Masculino
+                </option>
+
+            </select>
+
+            <!-- Data de nascimento -->
+            <label for="data_nascimento">Data de nascimento</label>
+
+            <input
+                type="date"
+                id="data_nascimento"
+                name="data_nascimento"
+                value="{{ request.form.get('data_nascimento', '') }}"
+                max="{{ hoje }}"
+                required
+            >
+
+            <!-- Botão de envio -->
+            <button type="submit" class="botao-login">
+                Cadastrar bebê 
+            </button>
+
+        </form>
+
+        <!-- Retorno à página inicial -->
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <!-- Rodapé carinhoso -->
+        <p class="rodape-formulario">
+            Cada pequeno momento merece ser lembrado! 
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

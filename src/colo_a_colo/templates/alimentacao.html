@@ -1,356 +1,335 @@
+{% extends "base.html" %}
 {% from "componentes/botoes_limpar.html" import campo_com_limpeza %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% block titulo %}Registrar Alimentação | Colo a Colo{% endblock %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block conteudo %}
 
-    <!-- Define o título apresentado na aba do navegador -->
-    <title>Registrar Alimentação | Colo a Colo</title>
+<section class="pagina-login">
+    <div class="cartao-login">
 
-    <!-- Carrega o CSS compartilhado dos botões de limpar -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='botoes_limpar.css') }}"
-    >
-</head>
-<body>
+        <!-- Título oficial da página -->
+        <h1>Barriguinha cheia, bebê feliz! 💙</h1>
+        <h2>Registrar alimentação</h2>
 
-    <!-- Apresenta o título da página -->
-    <h1>Registrar Alimentação</h1>
+        <p class="texto-login">
+            Registre cada refeição e acompanhe os momentos
+            de alimentação do seu bebê.
+        </p>
 
-    <!-- Apresenta a mensagem de erro, caso exista -->
-    {% if erro %}
-        <p role="alert">{{ erro }}</p>
-    {% endif %}
+        <!-- Mensagem de erro -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-    <!-- Envia os dados do formulário para a rota de alimentação -->
-    <form method="POST" action="/novo/alimentacao">
+        <!-- Formulário de alimentação -->
+        <form method="POST" action="/novo/alimentacao">
 
-        <!-- Permite selecionar o bebê que receberá o registro -->
-        <label for="id_bebe">Bebê:</label>
-        <br>
+            <!-- Seleção do bebê -->
+            <label for="id_bebe">Bebê:</label>
 
-        <select id="id_bebe" name="id_bebe" required>
+            <select id="id_bebe" name="id_bebe" required>
+                <option value="">Selecione o bebê</option>
 
-            <!-- Apresenta a opção inicial do campo -->
-            <option value="">Selecione o bebê</option>
+                {% for bebe in bebes %}
+                    <option
+                        value="{{ bebe[0] }}"
+                        {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
+                    >
+                        {{ bebe[1] }}
+                    </option>
+                {% endfor %}
+            </select>
 
-            <!-- Percorre a lista de bebês recebida pela rota Python -->
-            {% for bebe in bebes %}
+            <!-- Tipo de alimentação -->
+            <label for="tipo_alimentacao">Tipo de alimentação:</label>
 
-                <!-- Apresenta cada bebê e seleciona aquele recebido pela rota -->
-                <option
-                    value="{{ bebe[0] }}"
-                    {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
-                >
-                    {{ bebe[1] }}
+            <select id="tipo_alimentacao" name="tipo_alimentacao" required>
+                <option value="">Selecione uma opção</option>
+
+                <option value="amamentacao"
+                    {% if dados_formulario.get('tipo_alimentacao') == 'amamentacao' %}selected{% endif %}>
+                    Amamentação 🤱
                 </option>
 
-            {% endfor %}
+                <option value="mamadeira"
+                    {% if dados_formulario.get('tipo_alimentacao') == 'mamadeira' %}selected{% endif %}>
+                    Mamadeira 🍼
+                </option>
 
-        </select>
-
-        <br><br>
-
-        <!-- Permite escolher o tipo de alimentação -->
-        <label for="tipo_alimentacao">Tipo de Alimentação:</label>
-        <br>
-
-        <select id="tipo_alimentacao" name="tipo_alimentacao" required>
-
-            <!-- Apresenta a opção inicial do campo -->
-            <option value="">Selecione uma opção</option>
-
-            <!-- Opções de alimentação disponíveis -->
-            <option value="amamentacao" {% if dados_formulario.get('tipo_alimentacao') == 'amamentacao' %}selected{% endif %}>Amamentação</option>
-            <option value="mamadeira" {% if dados_formulario.get('tipo_alimentacao') == 'mamadeira' %}selected{% endif %}>Mamadeira</option>
-            <option value="solidos" {% if dados_formulario.get('tipo_alimentacao') == 'solidos' %}selected{% endif %}>Sólidos</option>
-
-        </select>
-
-        <br><br>
-
-        <!-- Permite informar a data e a hora do início da alimentação -->
-        <label for="data_hora">Data e hora:</label>
-        <br>
-
-        {% call campo_com_limpeza("data_hora", "Limpar data e hora") %}
-            <input
-                type="datetime-local"
-                id="data_hora"
-                name="data_hora"
-                value="{{ data_hora or '' }}"
-                min="{{ data_minima_html }}"
-                max="{{ data_maxima_html }}"
-                required
-            >
-        {% endcall %}
-
-        <br><br>
-
-        <!-- Agrupa os campos específicos da amamentação -->
-        <fieldset id="campos_amamentacao" hidden>
-
-            <legend>Detalhes da Amamentação</legend>
-
-            <!-- Permite informar qual mama foi utilizada -->
-            <label for="mama_lados">Mama utilizada:</label>
-            <br>
-
-            <select id="mama_lados" name="mama_lados">
-
-                <!-- Apresenta a opção inicial do campo -->
-                <option value="">Selecione uma opção</option>
-
-                <option value="esquerda" {% if dados_formulario.get('mama_lados') == 'esquerda' %}selected{% endif %}>Esquerda</option>
-                <option value="direita" {% if dados_formulario.get('mama_lados') == 'direita' %}selected{% endif %}>Direita</option>
-                <option value="ambas" {% if dados_formulario.get('mama_lados') == 'ambas' %}selected{% endif %}>Ambas</option>
-
+                <option value="solidos"
+                    {% if dados_formulario.get('tipo_alimentacao') == 'solidos' %}selected{% endif %}>
+                    Sólidos 🥣
+                </option>
             </select>
 
-            <br><br>
+            <!-- Data e hora -->
+            <label for="data_hora">Data e hora:</label>
 
-            <!-- Permite informar somente o horário de término da amamentação -->
-            <label for="fim_amamentacao">Horário de término:</label>
-            <br>
-
-            {% call campo_com_limpeza("fim_amamentacao", "Limpar horário de término") %}
+            {% call campo_com_limpeza("data_hora", "Limpar data e hora") %}
                 <input
-                    type="time"
-                    id="fim_amamentacao"
-                    name="fim_amamentacao"
-                    value="{{ dados_formulario.get('fim_amamentacao', '') }}"
+                    type="datetime-local"
+                    id="data_hora"
+                    name="data_hora"
+                    value="{{ data_hora or '' }}"
+                    min="{{ data_minima_html }}"
+                    max="{{ data_maxima_html }}"
+                    required
                 >
             {% endcall %}
 
-        </fieldset>
+            <!-- Detalhes da amamentação -->
+            <fieldset id="campos_amamentacao" hidden>
 
-        <br>
+                <legend>Detalhes da Amamentação 🤱</legend>
 
-        <!-- Agrupa os campos específicos da mamadeira -->
-        <fieldset id="campos_mamadeira" hidden>
+                <label for="mama_lados">Mama utilizada:</label>
 
-            <legend>Detalhes da Mamadeira</legend>
+                <select id="mama_lados" name="mama_lados">
+                    <option value="">Selecione uma opção</option>
 
-            <!-- Permite selecionar o tipo de leite utilizado -->
-            <label for="alimento_mamadeira">Alimento:</label>
-            <br>
+                    <option value="esquerda"
+                        {% if dados_formulario.get('mama_lados') == 'esquerda' %}selected{% endif %}>
+                        Esquerda
+                    </option>
 
-            <select id="alimento_mamadeira" name="alimento">
+                    <option value="direita"
+                        {% if dados_formulario.get('mama_lados') == 'direita' %}selected{% endif %}>
+                        Direita
+                    </option>
 
-                <!-- Apresenta a opção inicial do campo -->
-                <option value="">Selecione uma opção</option>
+                    <option value="ambas"
+                        {% if dados_formulario.get('mama_lados') == 'ambas' %}selected{% endif %}>
+                        Ambas
+                    </option>
+                </select>
 
-                <option value="leite_materno" {% if dados_formulario.get('alimento') == 'leite_materno' %}selected{% endif %}>Leite materno</option>
-                <option value="formula" {% if dados_formulario.get('alimento') == 'formula' %}selected{% endif %}>Fórmula</option>
+                <label for="fim_amamentacao">Horário de término:</label>
 
-            </select>
+                {% call campo_com_limpeza("fim_amamentacao", "Limpar horário de término") %}
+                    <input
+                        type="time"
+                        id="fim_amamentacao"
+                        name="fim_amamentacao"
+                        value="{{ dados_formulario.get('fim_amamentacao', '') }}"
+                    >
+                {% endcall %}
 
-            <br><br>
+            </fieldset>
 
-            <!-- Permite informar a quantidade de leite oferecida -->
-            <label for="quantidade_mamadeira">Quantidade:</label>
-            <br>
+            <!-- Detalhes da mamadeira -->
+            <fieldset id="campos_mamadeira" hidden>
 
-            {% call campo_com_limpeza("quantidade_mamadeira", "Limpar quantidade da mamadeira") %}
-                <input
-                    type="number"
-                    id="quantidade_mamadeira"
-                    name="quantidade"
-                    min="0.1"
-                    step="0.1"
-                    value="{{ dados_formulario.get('quantidade', '') }}"
-                >
+                <legend>Detalhes da Mamadeira 🍼</legend>
+
+                <label for="alimento_mamadeira">Alimento:</label>
+
+                <select id="alimento_mamadeira" name="alimento">
+                    <option value="">Selecione uma opção</option>
+
+                    <option value="leite_materno"
+                        {% if dados_formulario.get('alimento') == 'leite_materno' %}selected{% endif %}>
+                        Leite materno
+                    </option>
+
+                    <option value="formula"
+                        {% if dados_formulario.get('alimento') == 'formula' %}selected{% endif %}>
+                        Fórmula
+                    </option>
+                </select>
+
+                <label for="quantidade_mamadeira">Quantidade:</label>
+
+                {% call campo_com_limpeza("quantidade_mamadeira", "Limpar quantidade da mamadeira") %}
+                    <input
+                        type="number"
+                        id="quantidade_mamadeira"
+                        name="quantidade"
+                        min="0.1"
+                        step="0.1"
+                        value="{{ dados_formulario.get('quantidade', '') }}"
+                    >
+                {% endcall %}
+
+                <span>ml</span>
+
+            </fieldset>
+
+            <!-- Detalhes dos alimentos sólidos -->
+            <fieldset id="campos_solidos" hidden>
+
+                <legend>Detalhes dos Alimentos Sólidos 🥣</legend>
+
+                <label for="alimento_solido">Alimento:</label>
+
+                {% call campo_com_limpeza("alimento_solido", "Limpar alimento sólido") %}
+                    <input
+                        type="text"
+                        id="alimento_solido"
+                        name="alimento"
+                        placeholder="Ex.: Papa de legumes"
+                        value="{{ dados_formulario.get('alimento', '') }}"
+                    >
+                {% endcall %}
+
+                <label for="quantidade_solidos">Quantidade:</label>
+
+                {% call campo_com_limpeza("quantidade_solidos", "Limpar quantidade dos sólidos") %}
+                    <input
+                        type="number"
+                        id="quantidade_solidos"
+                        name="quantidade"
+                        min="0.1"
+                        step="0.1"
+                        value="{{ dados_formulario.get('quantidade', '') }}"
+                    >
+                {% endcall %}
+
+                <span>g</span>
+
+                <label for="aceitacao">Aceitação:</label>
+
+                <select id="aceitacao" name="aceitacao">
+                    <option value="">Selecione uma opção</option>
+
+                    <option value="tudo"
+                        {% if dados_formulario.get('aceitacao') == 'tudo' %}selected{% endif %}>
+                        Tudo
+                    </option>
+
+                    <option value="suficiente"
+                        {% if dados_formulario.get('aceitacao') == 'suficiente' %}selected{% endif %}>
+                        Suficiente
+                    </option>
+
+                    <option value="pouco"
+                        {% if dados_formulario.get('aceitacao') == 'pouco' %}selected{% endif %}>
+                        Pouco
+                    </option>
+                </select>
+
+            </fieldset>
+
+            <!-- Observações -->
+            <label for="notas">Observações:</label>
+
+            {% call campo_com_limpeza("notas", "Limpar observações") %}
+                <textarea
+                    id="notas"
+                    name="notas"
+                    rows="3"
+                    placeholder="Adicione alguma observação..."
+                >{{ dados_formulario.get('notas', notas or '') }}</textarea>
             {% endcall %}
 
-            <!-- Identifica a unidade de medida da quantidade -->
-            <span>ml</span>
+            <!-- Botão de envio -->
+            <button type="submit" class="botao-login">
+                Salvar alimentação 💙
+            </button>
 
-        </fieldset>
+        </form>
 
-        <br>
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
 
-        <!-- Agrupa os campos específicos dos alimentos sólidos -->
-        <fieldset id="campos_solidos" hidden>
+        <!-- Rodapé oficial da página -->
+        <p class="rodape-formulario">
+            Um carinho em cada refeição! 🍼🥄
+        </p>
 
-            <legend>Detalhes dos Alimentos Sólidos</legend>
+    </div>
+</section>
 
-            <!-- Permite informar o nome do alimento oferecido -->
-            <label for="alimento_solido">Alimento:</label>
-            <br>
+{% endblock %}
 
-            {% call campo_com_limpeza("alimento_solido", "Limpar alimento sólido") %}
-                <input
-                    type="text"
-                    id="alimento_solido"
-                    name="alimento"
-                    placeholder="Ex.: Papa de legumes"
-                    value="{{ dados_formulario.get('alimento', '') }}"
-                >
-            {% endcall %}
+{% block scripts %}
 
-            <br><br>
+<script>
 
-            <!-- Permite informar a quantidade de alimento oferecida -->
-            <label for="quantidade_solidos">Quantidade:</label>
-            <br>
+    // Obtém o campo responsável pela seleção do tipo de alimentação
+    const tipoAlimentacao = document.getElementById("tipo_alimentacao");
 
-            {% call campo_com_limpeza("quantidade_solidos", "Limpar quantidade dos sólidos") %}
-                <input
-                    type="number"
-                    id="quantidade_solidos"
-                    name="quantidade"
-                    min="0.1"
-                    step="0.1"
-                    value="{{ dados_formulario.get('quantidade', '') }}"
-                >
-            {% endcall %}
+    // Obtém os grupos de campos específicos
+    const camposAmamentacao = document.getElementById("campos_amamentacao");
+    const camposMamadeira = document.getElementById("campos_mamadeira");
+    const camposSolidos = document.getElementById("campos_solidos");
 
-            <!-- Identifica a unidade de medida da quantidade -->
-            <span>g</span>
+    // Atualiza os campos apresentados conforme o tipo selecionado
+    function atualizarCampos() {
 
-            <br><br>
+        // Oculta todos os grupos inicialmente
+        camposAmamentacao.hidden = true;
+        camposMamadeira.hidden = true;
+        camposSolidos.hidden = true;
 
-            <!-- Permite informar a aceitação da refeição -->
-            <label for="aceitacao">Aceitação:</label>
-            <br>
+        // Agrupa os campos específicos
+        const grupos = [
+            camposAmamentacao,
+            camposMamadeira,
+            camposSolidos
+        ];
 
-            <select id="aceitacao" name="aceitacao">
-
-                <!-- Apresenta a opção inicial do campo -->
-                <option value="">Selecione uma opção</option>
-
-                <option value="tudo" {% if dados_formulario.get('aceitacao') == 'tudo' %}selected{% endif %}>Tudo</option>
-                <option value="suficiente" {% if dados_formulario.get('aceitacao') == 'suficiente' %}selected{% endif %}>Suficiente</option>
-                <option value="pouco" {% if dados_formulario.get('aceitacao') == 'pouco' %}selected{% endif %}>Pouco</option>
-
-            </select>
-
-        </fieldset>
-
-        <br>
-
-        <!-- Permite acrescentar observações ao registro -->
-        <label for="notas">Observações:</label>
-        <br>
-
-        {% call campo_com_limpeza("notas", "Limpar observações") %}
-            <textarea
-                id="notas"
-                name="notas"
-                rows="3"
-                placeholder="Adicione alguma observação..."
-            >{{ dados_formulario.get('notas', notas or '') }}</textarea>
-        {% endcall %}
-
-        <br><br>
-
-        <!-- Envia os dados para a rota Python -->
-        <button type="submit">Salvar</button>
-
-        <br><br>
-
-        <!-- Permite retornar à página inicial -->
-        <a href="/">Voltar à página inicial</a>
-
-    </form>
-
-    <script>
-
-        // Obtém o campo responsável pela seleção do tipo de alimentação
-        const tipoAlimentacao = document.getElementById("tipo_alimentacao");
-
-        // Obtém os grupos de campos específicos de cada tipo de alimentação
-        const camposAmamentacao = document.getElementById("campos_amamentacao");
-        const camposMamadeira = document.getElementById("campos_mamadeira");
-        const camposSolidos = document.getElementById("campos_solidos");
-
-        // Atualiza os campos apresentados conforme o tipo de alimentação selecionado
-        function atualizarCampos() {
-
-            // Oculta todos os grupos de campos inicialmente
-            camposAmamentacao.hidden = true;
-            camposMamadeira.hidden = true;
-            camposSolidos.hidden = true;
-
-            // Agrupa os campos específicos de cada tipo de alimentação
-            const grupos = [
-                camposAmamentacao,
-                camposMamadeira,
-                camposSolidos
-            ];
-
-            // Desativa os campos e remove a obrigatoriedade de todos os grupos
-            grupos.forEach(grupo => {
-                grupo.querySelectorAll("input, select").forEach(campo => {
-                    campo.disabled = true;
-                    campo.required = false;
-                });
+        // Desativa os campos e remove a obrigatoriedade
+        grupos.forEach(grupo => {
+            grupo.querySelectorAll("input, select").forEach(campo => {
+                campo.disabled = true;
+                campo.required = false;
             });
+        });
 
-            // Identifica qual grupo deve ser apresentado
-            let grupoAtivo;
+        // Identifica o grupo correspondente ao tipo selecionado
+        let grupoAtivo;
 
-            if (tipoAlimentacao.value === "amamentacao") {
-                grupoAtivo = camposAmamentacao;
+        if (tipoAlimentacao.value === "amamentacao") {
+            grupoAtivo = camposAmamentacao;
 
-            } else if (tipoAlimentacao.value === "mamadeira") {
-                grupoAtivo = camposMamadeira;
+        } else if (tipoAlimentacao.value === "mamadeira") {
+            grupoAtivo = camposMamadeira;
 
-            } else if (tipoAlimentacao.value === "solidos") {
-                grupoAtivo = camposSolidos;
-            }
-
-            // Apresenta e ativa os campos do grupo selecionado
-            if (grupoAtivo) {
-
-                grupoAtivo.hidden = false;
-
-                grupoAtivo.querySelectorAll("input, select").forEach(campo => {
-                    campo.disabled = false;
-                });
-
-                // Torna obrigatória a seleção da mama na amamentação
-                if (grupoAtivo === camposAmamentacao) {
-
-                    document.getElementById("mama_lados").required = true;
-
-                }
-
-                // Torna obrigatórios o alimento e a quantidade na mamadeira
-                else if (grupoAtivo === camposMamadeira) {
-
-                    document.getElementById("alimento_mamadeira").required = true;
-                    document.getElementById("quantidade_mamadeira").required = true;
-
-                }
-
-                // Torna obrigatórios o alimento, a quantidade e a aceitação nos sólidos
-                else if (grupoAtivo === camposSolidos) {
-
-                    document.getElementById("alimento_solido").required = true;
-                    document.getElementById("quantidade_solidos").required = true;
-                    document.getElementById("aceitacao").required = true;
-
-                }
-            }
+        } else if (tipoAlimentacao.value === "solidos") {
+            grupoAtivo = camposSolidos;
         }
 
-        // Atualiza os campos sempre que o tipo de alimentação for alterado
-        tipoAlimentacao.addEventListener("change", atualizarCampos);
+        // Apresenta e ativa somente os campos necessários
+        if (grupoAtivo) {
 
-        // Atualiza os campos quando a página é carregada
-        atualizarCampos();
+            grupoAtivo.hidden = false;
 
-    </script>
+            grupoAtivo.querySelectorAll("input, select").forEach(campo => {
+                campo.disabled = false;
+            });
 
-    <!-- Carrega o JavaScript compartilhado dos botões de limpar -->
-    <script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
+            // Amamentação: mama obrigatória
+            if (grupoAtivo === camposAmamentacao) {
+                document.getElementById("mama_lados").required = true;
+            }
 
-</body>
-</html>
+            // Mamadeira: alimento e quantidade obrigatórios
+            else if (grupoAtivo === camposMamadeira) {
+                document.getElementById("alimento_mamadeira").required = true;
+                document.getElementById("quantidade_mamadeira").required = true;
+            }
+
+            // Sólidos: alimento, quantidade e aceitação obrigatórios
+            else if (grupoAtivo === camposSolidos) {
+                document.getElementById("alimento_solido").required = true;
+                document.getElementById("quantidade_solidos").required = true;
+                document.getElementById("aceitacao").required = true;
+            }
+        }
+    }
+
+    // Atualiza os campos quando o tipo for alterado
+    tipoAlimentacao.addEventListener("change", atualizarCampos);
+
+    // Atualiza os campos ao carregar a página
+    atualizarCampos();
+
+</script>
+
+<script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
+
+{% endblock %}

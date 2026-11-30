@@ -1,107 +1,95 @@
+{% extends "base.html" %}
 {% from "componentes/botoes_limpar.html" import campo_com_limpeza %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% block titulo %}Registrar Banho | Colo a Colo{% endblock %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block conteudo %}
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Registrar Banho | Colo a Colo</title>
+<section class="pagina-login">
+    <div class="cartao-login">
 
-    <!-- Carrega o CSS compartilhado dos botões de limpar -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='botoes_limpar.css') }}"
-    >
-</head>
+        <!-- Título oficial da página -->
+        <h1>Espuma, Água e Amor 🛁</h1>
+        <h2>Registrar banho</h2>
 
-<body>
+        <p class="texto-login">
+            Registre esse momento de cuidado e carinho do seu bebê.
+        </p>
 
-    <!-- Título da página -->
-    <h1>Registrar Banho</h1>
+        <!-- Mensagem de erro -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-    <!-- Apresenta a mensagem de erro, caso exista -->
-    {% if erro %}
-        <p role="alert">{{ erro }}</p>
-    {% endif %}
+        <!-- Formulário de banho -->
+        <form method="POST" action="/novo/banho">
 
-    <!--
-        Formulário para registrar o banho do bebê.
-        O método POST envia os dados para a rota /novo/banho.
-    -->
-    <form method="POST" action="/novo/banho">
+            <!-- Seleção do bebê -->
+            <label for="id_bebe">Bebê:</label>
 
-        <!-- Seleção do bebê que tomou banho -->
-        <label for="id_bebe">Bebê:</label>
-        <br>
+            <select id="id_bebe" name="id_bebe" required>
+                <option value="">Selecione o bebê</option>
 
-        <select id="id_bebe" name="id_bebe" required>
-            <option value="">Selecione o bebê</option>
+                {% for bebe in bebes %}
+                    <option
+                        value="{{ bebe[0] }}"
+                        {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
+                    >
+                        {{ bebe[1] }}
+                    </option>
+                {% endfor %}
+            </select>
 
-            <!--
-                Percorre a lista de bebês recebida do Flask.
-                bebe[0]: ID do bebê, utilizado como valor da opção.
-                bebe[1]: nome do bebê, apresentado ao cuidador.
-            -->
-            {% for bebe in bebes %}
-                <option
-                    value="{{ bebe[0] }}"
-                    {% if id_bebe and bebe[0] == id_bebe|int %}selected{% endif %}
+            <!-- Data e hora do banho -->
+            <label for="data_hora">Data e hora:</label>
+
+            {% call campo_com_limpeza("data_hora", "Limpar data e hora") %}
+                <input
+                    type="datetime-local"
+                    id="data_hora"
+                    name="data_hora"
+                    value="{{ data_hora or '' }}"
+                    min="{{ data_minima_html }}"
+                    max="{{ data_maxima_html }}"
+                    required
                 >
-                    {{ bebe[1] }}
-                </option>
-            {% endfor %}
-        </select>
+            {% endcall %}
 
-        <br><br>
+            <!-- Observações -->
+            <label for="notas">Observações:</label>
 
-        <!-- Data e hora em que o banho aconteceu -->
-        <label for="data_hora">Data e hora:</label>
-        <br>
+            {% call campo_com_limpeza("notas", "Limpar observações") %}
+                <textarea
+                    id="notas"
+                    name="notas"
+                    rows="3"
+                    placeholder="Adicione alguma observação..."
+                >{{ notas or '' }}</textarea>
+            {% endcall %}
 
-        {% call campo_com_limpeza("data_hora", "Limpar data e hora") %}
-            <input
-                type="datetime-local"
-                id="data_hora"
-                name="data_hora"
-                value="{{ data_hora or '' }}"
-                min="{{ data_minima_html }}"
-                max="{{ data_maxima_html }}"
-                required
-            >
-        {% endcall %}
+            <!-- Botão de envio -->
+            <button type="submit" class="botao-login">
+                Salvar banho 🛁
+            </button>
 
-        <br><br>
+        </form>
 
-        <!-- Campo opcional para registrar observações sobre o banho -->
-        <label for="notas">Observações:</label>
-        <br>
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
 
-        {% call campo_com_limpeza("notas", "Limpar observações") %}
-            <textarea
-                id="notas"
-                name="notas"
-                rows="3"
-                placeholder="Adicione alguma observação..."
-            >{{ notas or '' }}</textarea>
-        {% endcall %}
+        <!-- Rodapé oficial da página -->
+        <p class="rodape-formulario">
+            Água quentinha e muito amor! 🫧
+        </p>
 
-        <br><br>
+    </div>
+</section>
 
-        <!-- Envia os dados preenchidos para a rota do Flask -->
-        <button type="submit">Salvar</button>
+{% endblock %}
 
-        <!-- Retorna à página inicial -->
-        <p><a href="/">Voltar à página inicial</a></p>
-
-    </form>
-
-    <!-- Carrega o JavaScript compartilhado dos botões de limpar -->
-    <script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
-
-</body>
-</html>
+{% block scripts %}
+<script src="{{ url_for('static', filename='botoes_limpar.js') }}"></script>
+{% endblock %}

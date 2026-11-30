@@ -1,120 +1,158 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<!-- Define o título da aba do navegador -->
+{% block titulo %}
+    Criar conta | Colo a Colo
+{% endblock %}
 
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+<!-- Conteúdo principal do cadastro -->
+{% block conteudo %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="pagina-login">
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Registrar Cuidador | Colo a Colo</title>
+    <div class="cartao-login">
 
-</head>
-<body>
+        <!-- Título do formulário -->
+        <h1>Vamos nos conhecer? 💙</h1>
 
-    <!-- Título principal da página -->
-    <h1>Registrar Cuidador</h1>
+        <h2>Cadastro de cuidador</h2>
 
-    <!--
-        Formulário para cadastrar um cuidador.
-        O método POST envia os dados para a rota /novo/cuidador.
-    -->
-    <form method="POST" action="/novo/cuidador">
+        <p class="texto-login">
+            Crie sua conta para acompanhar e registrar
+            os momentos especiais do seu bebê.
+        </p>
 
-        <!-- Campo para informar o nome do cuidador -->
-        <label for="nome">Nome:</label>
-        <input type="text" id="nome" name="nome" required>
-        <br><br>
+        <!-- Apresenta mensagens de erro, caso existam -->
+        {% if erro %}
+            <div class="mensagem-erro" role="alert">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-        <!-- Campo para informar o email do cuidador -->
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-        <br><br>
+        <!-- Formulário de cadastro -->
+        <form method="POST" action="/novo/cuidador">
 
-        <!-- Campo para informar a data de nascimento -->
-        <label for="data_nascimento">Data de nascimento:</label>
+            <!-- Nome do cuidador -->
+            <label for="nome">Nome completo</label>
 
-        <input
-            type="date"
-            id="data_nascimento"
-            name="data_nascimento"
-            required
-        >
-        <br><br>
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                value="{{ request.form.get('nome', '') }}"
+                placeholder="Digite seu nome completo"
+                autocomplete="name"
+                required
+            >
 
-        <!-- Campo para criar a palavra-passe -->
-        <label for="password">Palavra-passe:</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            required
-        >
-        <br><br>
+            <!-- Email do cuidador -->
+            <label for="email">Email</label>
 
-        <!-- Envia os dados do formulário para o Flask -->
-        <button type="submit">Registrar cuidador</button>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ request.form.get('email', '') }}"
+                placeholder="Digite seu email"
+                autocomplete="email"
+                required
+            >
 
-    </form>
+            <!-- Data de nascimento -->
+            <label for="data_nascimento">Data de nascimento</label>
 
-    <!-- Retorna à página inicial -->
-    <p><a href="/">Voltar à página inicial</a></p>
+            <input
+                type="date"
+                id="data_nascimento"
+                name="data_nascimento"
+                value="{{ request.form.get('data_nascimento', '') }}"
+                required
+            >
 
-    <!--
-        Script responsável por definir os limites
-        de idade permitidos no campo de data de nascimento.
-    -->
-    <script>
+            <!-- Palavra-passe -->
+            <label for="password">Palavra-passe</label>
 
-        // Obtém o campo de data de nascimento do formulário
-        const campoData = document.getElementById("data_nascimento");
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Crie sua palavra-passe"
+                autocomplete="new-password"
+                required
+            >
 
-        // Obtém a data atual
-        const hoje = new Date();
+            <!-- Botão de envio -->
+            <button type="submit" class="botao-login">
+                Criar minha conta 💙
+            </button>
 
-        // Calcula a data mínima permitida:
-        // uma pessoa que tenha 70 anos completos.
-        const dataMinima = new Date(
-            hoje.getFullYear() - 70,
-            hoje.getMonth(),
-            hoje.getDate()
-        );
+        </form>
 
-        // Calcula a data máxima permitida:
-        // uma pessoa que tenha pelo menos 18 anos completos.
-        const dataMaxima = new Date(
-            hoje.getFullYear() - 18,
-            hoje.getMonth(),
-            hoje.getDate()
-        );
+        <!-- Link para quem já possui uma conta -->
+        <p class="texto-cadastro">
+            Já possui uma conta?
+            <a href="/login">Entrar</a>
+        </p>
 
-        // Converte uma data para o formato AAAA-MM-DD,
-        // necessário para os atributos min e max do input date.
-        function formatarData(data) {
+        <!-- Retorno à página inicial -->
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
 
-            // Obtém o ano da data
-            const ano = data.getFullYear();
+        <!-- Rodapé carinhoso -->
+        <p class="rodape-formulario">
+            Todo grande cuidado começa com amor! 💙
+        </p>
 
-            // Obtém o mês e acrescenta zero à esquerda, se necessário
-            const mes = String(data.getMonth() + 1).padStart(2, "0");
+    </div>
 
-            // Obtém o dia e acrescenta zero à esquerda, se necessário
-            const dia = String(data.getDate()).padStart(2, "0");
+</section>
 
-            // Retorna a data no formato esperado pelo campo HTML
-            return `${ano}-${mes}-${dia}`;
-        }
+{% endblock %}
 
-        // Define a data mínima permitida no formulário
-        campoData.min = formatarData(dataMinima);
+<!-- Script de validação da data de nascimento -->
+{% block scripts %}
 
-        // Define a data máxima permitida no formulário
-        campoData.max = formatarData(dataMaxima);
+<script>
 
-    </script>
+    // Obtém o campo de data de nascimento
+    const campoData = document.getElementById("data_nascimento");
 
-</body>
-</html>
+    // Obtém a data atual
+    const hoje = new Date();
+
+    // Calcula a idade mínima permitida: 18 anos
+    const dataMinima = new Date(
+        hoje.getFullYear() - 70,
+        hoje.getMonth(),
+        hoje.getDate()
+    );
+
+    // Calcula a idade máxima permitida: 70 anos
+    const dataMaxima = new Date(
+        hoje.getFullYear() - 18,
+        hoje.getMonth(),
+        hoje.getDate()
+    );
+
+    // Converte uma data para o formato AAAA-MM-DD
+    function formatarData(data) {
+
+        const ano = data.getFullYear();
+
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+
+        const dia = String(data.getDate()).padStart(2, "0");
+
+        return `${ano}-${mes}-${dia}`;
+    }
+
+    // Define a data mínima permitida
+    campoData.min = formatarData(dataMinima);
+
+    // Define a data máxima permitida
+    campoData.max = formatarData(dataMaxima);
+
+</script>
+
+{% endblock %}

@@ -1,37 +1,50 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+{% block titulo %}Cadastro concluído | Colo a Colo{% endblock %}
 
-    <!-- Define a codificação de caracteres para aceitar acentos -->
-    <meta charset="UTF-8">
+{% block conteudo %}
 
-    <!-- Ajusta a página para diferentes tamanhos de tela -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="pagina-login">
 
-    <!-- Título apresentado na aba do navegador -->
-    <title>Cadastro concluído | Colo a Colo</title>
+    <div class="cartao-login">
 
-</head>
-<body>
+        <!-- Mensagem principal de confirmação -->
+        <h1>Que alegria ter você conosco! 💙</h1>
 
-    <!-- Espaçamento antes da mensagem de confirmação -->
-    <br><br>
+        <h2>Cuidador registrado com sucesso! 🎉</h2>
 
-    <!-- Informa que o cadastro do cuidador foi concluído -->
-    <h1>Cuidador registrado com sucesso!</h1>
-    <p>O cadastro está feito!</p>
+        <!-- Informação sobre a conclusão do cadastro -->
+        <p class="texto-login">
+            Seu cadastro foi concluído!
+            Agora você já pode iniciar sessão e acompanhar os pequenos momentos e cuidados do seu bebê.
+        </p>
 
-    <!-- Permite cadastrar outro cuidador -->
-    <a href="/novo/cuidador">Registrar outro cuidador</a>
-    <br><br>
+        <!-- Ações disponíveis após o cadastro -->
+        <div class="acoes-sucesso">
 
-    <!-- Direciona para a página de login -->
-    <a href="/login">Iniciar sessão</a>
-    <br><br>
+            <a href="/novo/cuidador" class="botao-login">
+                Registrar outro cuidador
+            </a>
 
-    <!-- Retorna à página inicial -->
-    <a href="/">Voltar à página inicial</a>
+            <p class="texto-cadastro">
+                Já tem uma conta?
+                <a href="/login">Iniciar sessão</a>
+            </p>
 
-</body>
-</html>
+        </div>
+
+        <!-- Retorno à página inicial -->
+        <a href="/" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <!-- Rodapé da confirmação -->
+        <p class="rodape-formulario">
+            Pequenos momentos, grandes cuidados! 💙
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
