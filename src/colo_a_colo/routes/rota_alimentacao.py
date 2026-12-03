@@ -325,14 +325,8 @@ def nova_alimentacao():
                 notas
             )
 
-            # Apresenta a confirmação depois de salvar a alimentação
-            return """
-            <h1>Alimentação registrada com sucesso!</h1>
-
-            <a href="/novo/alimentacao">Registrar outra alimentação</a>
-            <br><br>
-            <a href="/">Voltar à página inicial</a>
-            """
+            # Apresenta a página de confirmação depois de salvar a alimentação
+            return render_template("alimentacao_sucesso.html")
 
         # Apresenta o formulário para registrar uma alimentação
         return apresentar_formulario()

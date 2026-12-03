@@ -174,14 +174,8 @@ def nova_fralda():
                 notas
             )
 
-            # Apresenta a confirmação depois de salvar a fralda
-            return """
-            <h1>Fralda registrada com sucesso!</h1>
-
-            <a href="/novo/fralda">Registrar outra fralda</a>
-            <br><br>
-            <a href="/">Voltar à página inicial</a>
-            """
+            # Apresenta a página de confirmação depois de salvar a fralda
+            return render_template("fralda_sucesso.html")
 
         # Carrega o formulário para registrar uma fralda
         return apresentar_formulario()

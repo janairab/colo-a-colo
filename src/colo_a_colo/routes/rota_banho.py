@@ -156,14 +156,8 @@ def novo_banho():
                 notas
             )
 
-            # Apresenta a confirmação depois de salvar o banho
-            return """
-            <h1>Banho registrado com sucesso!</h1>
-
-            <a href="/novo/banho">Registrar outro banho</a>
-            <br><br>
-            <a href="/">Voltar à página inicial</a>
-            """
+            # Apresenta a página de confirmação depois de salvar o banho
+            return render_template("banho_sucesso.html")
 
         # Apresenta o formulário para registrar um banho
         return apresentar_formulario()

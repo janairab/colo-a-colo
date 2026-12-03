@@ -1,3 +1,4 @@
+
 /* ==================================================
    IDENTIDADE VISUAL
    ================================================== */
@@ -23,6 +24,7 @@
     /* Balão dos botões da tela principal */
     --azul-suave: #eef7fc;
 
+    /* Cores complementares */
     --branco: #ffffff;
     --fundo: #75a5e2;
     --texto: #405467;
@@ -243,7 +245,9 @@ textarea:disabled {
 button,
 .botao,
 input[type="submit"] {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 42px;
     padding: 10px 20px;
     border: none;
@@ -255,6 +259,7 @@ input[type="submit"] {
     font-weight: 600;
     text-align: center;
     text-decoration: none;
+    line-height: 1.3;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
 }
@@ -413,15 +418,22 @@ input[type="submit"]:hover {
 
 /* Links da página inicial */
 .pagina-inicial li a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 210px;
-    padding: 14px 20px;
+    min-height: 48px;
+    padding: 12px 20px;
     border: 1px solid var(--azul-claro);
     border-radius: 10px;
     background-color: var(--azul-suave);
     color: var(--azul-escuro);
+    font-family: inherit;
+    font-size: 15px;
     font-weight: 600;
+    text-align: center;
     text-decoration: none;
+    line-height: 1.4;
     transition: background-color 0.2s, transform 0.2s;
 }
 
@@ -500,7 +512,7 @@ th {
     max-width: 410px;
     margin: 0 auto 25px;
     color: var(--texto-suave);
-    font-size: 19px;
+    font-size: 18px;
 }
 
 /* Formulário dentro do cartão */
@@ -522,21 +534,34 @@ th {
     font-size: 18px;
 }
 
-/* Botão principal dos formulários */
+/* Botão principal dos formulários e páginas de sucesso */
 .cartao-login .botao-login {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     min-height: 48px;
-    margin-top: 8px;
+    margin: 8px auto 0;
+    padding: 12px 20px;
+    border: none;
     border-radius: 9px;
     background-color: var(--azul-principal);
     color: var(--branco);
+    font-family: inherit;
     font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-/* Efeito ao passar o cursor sobre o botão */
+/* Efeito ao passar o cursor sobre o botão principal */
 .cartao-login .botao-login:hover {
     background-color: var(--azul-escuro);
+    color: var(--branco);
+    transform: translateY(-1px);
 }
 
 /* Texto com ligação para o cadastro ou login */
@@ -694,8 +719,9 @@ th {
     .cartao-login .rodape-formulario {
         font-size: 19px;
     }
+}
 
-    /* /* ==================================================
+/* ==================================================
    CORREÇÃO DAS CAIXAS Xixi E Cocô
    ================================================== */
 
@@ -735,7 +761,6 @@ th {
     font-weight: 500;
 }
 
-
 /* ==================================================
    PÁGINAS DE SUCESSO
    ================================================== */
@@ -750,26 +775,25 @@ th {
     margin: 25px auto;
 }
 
-/* Remove o sublinhado do botão de cadastro */
+/* Centraliza o texto dentro do botão de sucesso */
 .acoes-sucesso .botao-login {
-    display: inline-flex;
-    justify-content: center;
+    display: flex;
     align-items: center;
-    text-decoration: none;
-}
-
-/* Botão principal */
-.acoes-sucesso .botao-login {
-    display: block;
+    justify-content: center;
     width: 100%;
+    min-height: 48px;
     text-align: center;
     text-decoration: none;
+    line-height: 1.3;
 }
 
-/* Botão secundário */
+/* Botão secundário das páginas de sucesso */
 .botao-secundario {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 48px;
     padding: 12px 20px;
     border: 1px solid var(--azul-principal);
     border-radius: 9px;
@@ -779,13 +803,13 @@ th {
     font-weight: 600;
     text-align: center;
     text-decoration: none;
+    line-height: 1.3;
     transition: background-color 0.2s;
 }
 
+/* Efeito ao passar o cursor sobre o botão secundário */
 .botao-secundario:hover {
     background-color: var(--azul-claro);
-}
-
 }
 
 /* ==================================================
@@ -819,4 +843,146 @@ th {
 /* Tamanho dos corações */
 .item-bebe span {
     font-size: 23px;
+}
+
+/* ==================================================
+   LINHA DO TEMPO DO HISTÓRICO
+   ================================================== */
+
+/* Título e data */
+.titulo-linha-tempo {
+    margin-top: 25px;
+    margin-bottom: 5px;
+    color: var(--azul-escuro);
+    text-align: left;
+}
+
+.data-linha-tempo {
+    margin-bottom: 25px;
+    color: var(--texto-suave);
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Estrutura vertical da linha do tempo */
+.linha-tempo {
+    position: relative;
+    margin: 15px 0 25px;
+    padding-left: 15px;
+}
+
+/* Cada evento */
+.item-linha-tempo {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+/* Linha que liga os eventos */
+.item-linha-tempo:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 13px;
+    bottom: -7px;
+    width: 2px;
+    background-color: var(--azul-claro);
+}
+
+/* Bolinha que marca cada evento */
+.marcador-linha-tempo {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background-color: var(--azul-principal);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--azul-principal);
+}
+
+/* Área clicável do evento */
+.detalhe-linha-tempo {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+/* Cabeçalho clicável */
+.detalhe-linha-tempo summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+    padding: 2px 0 8px;
+}
+
+/* Remove o marcador padrão do navegador */
+.detalhe-linha-tempo summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Horário */
+.horario-linha-tempo {
+    flex-shrink: 0;
+    color: var(--azul-escuro);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Nome do evento */
+.nome-evento-linha-tempo {
+    color: var(--azul-escuro);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Seta de abrir e fechar */
+.seta-evento-linha-tempo {
+    margin-left: auto;
+    color: var(--azul-principal);
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+/* Seta quando o evento está aberto */
+.detalhe-linha-tempo[open] .seta-evento-linha-tempo {
+    transform: rotate(180deg);
+}
+
+/* Conteúdo apresentado ao clicar */
+.detalhes-evento {
+    margin: 5px 0 10px;
+    padding: 12px 15px;
+    background-color: var(--azul-suave);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Espaçamento entre as informações do evento */
+.detalhes-evento p {
+    margin-bottom: 7px;
+    line-height: 1.5;
+}
+
+/* Remove o espaço do último parágrafo */
+.detalhes-evento p:last-child {
+    margin-bottom: 0;
+}
+
+/* Destaque das observações */
+.observacoes-evento {
+    border-left: 3px solid var(--azul-principal);
+}
+
+/* Mensagem apresentada quando não existem registros */
+.sem-registros {
+    margin: 20px 0;
+    text-align: center;
+    color: var(--texto-suave);
 }

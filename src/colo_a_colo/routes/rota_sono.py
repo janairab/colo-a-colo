@@ -213,13 +213,7 @@ def novo_sono():
             )
 
             # Apresenta a confirmação depois de salvar o sono
-            return """
-            <h1>Sono registrado com sucesso!</h1>
-
-            <a href="/novo/sono">Registrar outro sono</a>
-            <br><br>
-            <a href="/">Voltar à página inicial</a>
-            """
+            return render_template("sono_sucesso.html")
 
         # Carrega o template sono.html e apresenta o formulário no navegador
         return apresentar_formulario()

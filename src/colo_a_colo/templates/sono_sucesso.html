@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Sono registrado | Colo a Colo{% endblock %}
+
+{% block conteudo %}
+
+<section class="pagina-login">
+    <div class="cartao-login">
+
+        <h1>Shhh... É hora de dormir 🌙</h1>
+
+        <h2>Sono registrado com sucesso! 💙</h2>
+
+        <p class="texto-login">
+            Mais um soninho de descanso e tranquilidade registrado!
+        </p>
+
+        <a href="{{ url_for('sono.novo_sono') }}" class="botao-login">
+            Registrar outro sono 🌙
+        </a>
+
+        <a href="{{ url_for('pagina_inicial') }}" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <p class="rodape-formulario">
+            Um soninho cheio de carinho 💙
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

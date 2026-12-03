@@ -97,3 +97,14 @@ def iniciar_sessao():
 
     # Apresenta o formulário quando a página é acessada pelo método GET
     return render_template("login.html")
+
+
+# Define a rota responsável por encerrar a sessão do cuidador
+@cuidador_bp.route("/logout")
+def encerrar_sessao():
+
+    # Remove todos os dados guardados na sessão atual
+    session.clear()
+
+    # Redireciona o cuidador para a página de login
+    return redirect(url_for("cuidador.iniciar_sessao"))
