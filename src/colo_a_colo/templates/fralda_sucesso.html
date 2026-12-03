@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Fralda registrada | Colo a Colo{% endblock %}
+
+{% block conteudo %}
+
+<section class="pagina-login">
+    <div class="cartao-login">
+
+        <h1>Hora de ficar limpinho! 🧷</h1>
+
+        <h2>Troca de fralda registrada com sucesso! 💙</h2>
+
+        <p class="texto-login">
+            Mais um cuidado especial registrado com muito carinho!
+        </p>
+
+        <a href="{{ url_for('fralda.nova_fralda') }}" class="botao-login">
+            Registrar outra fralda 🧷
+        </a>
+
+        <a href="{{ url_for('pagina_inicial') }}" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <p class="rodape-formulario">
+            Pequenos cuidados, grandes demonstrações de amor! 💙
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

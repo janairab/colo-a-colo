@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Banho registrado | Colo a Colo{% endblock %}
+
+{% block conteudo %}
+
+<section class="pagina-login">
+    <div class="cartao-login">
+
+        <h1>Espuma, Água e Amor 🛁</h1>
+
+        <h2>Banho registrado com sucesso! 💙</h2>
+
+        <p class="texto-login">
+            Mais um momento de cuidado e carinho registrado!
+        </p>
+
+        <a href="{{ url_for('banho.novo_banho') }}" class="botao-login">
+            Registrar outro banho 🛁
+        </a>
+
+        <a href="{{ url_for('pagina_inicial') }}" class="link-voltar">
+            ← Voltar à página inicial
+        </a>
+
+        <p class="rodape-formulario">
+            Água quentinha e muito amor! 🫧
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

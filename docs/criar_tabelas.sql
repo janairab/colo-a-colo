@@ -1,4 +1,3 @@
-
 -- =====================================================
 -- PROJETO COLO A COLO
 -- SCRIPT DE CRIAÇÃO DO BANCO DE DADOS

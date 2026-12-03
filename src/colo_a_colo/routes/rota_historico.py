@@ -1,4 +1,3 @@
-
 # Importa os recursos necessários do Flask
 from flask import (
     Blueprint,
@@ -23,8 +22,17 @@ from colo_a_colo.database import get_db
 historico_bp = Blueprint("historico", __name__)
 
 
-# Define a rota responsável pela consulta do histórico diário
-@historico_bp.route("/consultar/historico")
+# Define as categorias disponíveis para consulta
+CATEGORIAS = {
+    "alimentacao": "Alimentação",
+    "sono": "Sono",
+    "banho": "Banho",
+    "fralda": "Troca de fralda"
+}
+
+
+# Define a rota responsável pela consulta do histórico
+@historico_bp.route("/consultar/historico", methods=["GET"])
 def consultar_historico():
 
     # Verifica se o cuidador iniciou sessão
@@ -56,10 +64,20 @@ def consultar_historico():
                 data_selecionada
             ).isoformat()
 
-        # Utiliza a data atual caso a data informada seja inválida
         except (ValueError, TypeError):
             data_selecionada = date.today().isoformat()
-            erro = "A data informada é inválida"
+            erro = "A data informada é inválida."
+
+        # Obtém a categoria informada na URL
+        categoria_selecionada = request.args.get(
+            "categoria",
+            ""
+        ).strip().lower()
+
+        # Verifica se a categoria é válida
+        if categoria_selecionada not in CATEGORIAS and categoria_selecionada != "":
+            categoria_selecionada = ""
+            erro = "Selecione uma categoria válida."
 
         # Obtém o ID do bebê informado na URL
         id_bebe_informado = request.args.get("id_bebe")
@@ -79,12 +97,12 @@ def consultar_historico():
 
             except ValueError:
                 id_bebe_selecionado = None
-                erro = "Bebê inválido"
+                erro = "Bebê inválido."
 
         # Inicializa a lista de registros
         registros = []
 
-        # Verifica se o bebê foi selecionado
+        # Verifica se existe um bebê selecionado
         if id_bebe_selecionado is not None:
 
             # Verifica se o bebê pertence ao cuidador autenticado
@@ -93,17 +111,23 @@ def consultar_historico():
                 for bebe in bebes
             )
 
-            # Impede a consulta de bebês que não pertencem ao cuidador
+            # Impede a consulta de bebês de outros cuidadores
             if not bebe_pertence_ao_cuidador:
                 id_bebe_selecionado = None
-                erro = "Bebê inválido"
+                erro = "Bebê inválido."
 
             else:
                 # Cria um cursor para executar a consulta SQL
                 cursor = conn.cursor()
 
-                # Busca os registros e seus respectivos detalhes
-                cursor.execute("""
+                # Prepara os parâmetros da consulta
+                parametros = [
+                    id_bebe_selecionado,
+                    data_selecionada
+                ]
+
+                # Consulta os registros e seus respectivos detalhes
+                sql = """
                     SELECT
                         rotina.id_rotina,
                         rotina.tipo_registro,
@@ -124,22 +148,42 @@ def consultar_historico():
                             banho.notas,
                             fralda.notas
                         ) AS notas
+
                     FROM registro_diario
+
                     JOIN rotina
                         ON rotina.id_registro_diario =
                            registro_diario.id_registro_diario
+
                     LEFT JOIN alimentacao
                         ON alimentacao.id_rotina = rotina.id_rotina
+
                     LEFT JOIN sono
                         ON sono.id_rotina = rotina.id_rotina
+
                     LEFT JOIN banho
                         ON banho.id_rotina = rotina.id_rotina
+
                     LEFT JOIN fralda
                         ON fralda.id_rotina = rotina.id_rotina
+
                     WHERE registro_diario.id_bebe = ?
                       AND registro_diario.data = ?
-                    ORDER BY rotina.data_hora ASC, rotina.id_rotina ASC
-                """, (id_bebe_selecionado, data_selecionada))
+                """
+
+                # Acrescenta o filtro por categoria, quando selecionado
+                if categoria_selecionada:
+                    sql += " AND rotina.tipo_registro = ?"
+                    parametros.append(categoria_selecionada)
+
+                # Define a ordem de apresentação dos registros
+                sql += """
+                    ORDER BY rotina.data_hora ASC,
+                             rotina.id_rotina ASC
+                """
+
+                # Executa a consulta
+                cursor.execute(sql, parametros)
 
                 # Armazena os registros encontrados
                 registros = cursor.fetchall()
@@ -152,7 +196,7 @@ def consultar_historico():
 
         for registro in registros:
 
-            # Converte o registro em dicionário para acrescentar informações
+            # Converte o registro em dicionário
             dados = dict(registro)
 
             # Inicializa a duração do sono
@@ -173,7 +217,7 @@ def consultar_historico():
                         dados["fim_sono"]
                     )
 
-                    # Calcula a diferença entre o início e o fim do sono
+                    # Calcula a diferença entre o início e o fim
                     segundos = int(
                         (fim - inicio).total_seconds()
                     )
@@ -203,12 +247,14 @@ def consultar_historico():
         # Substitui os registros originais pelos formatados
         registros = registros_formatados
 
-        # Apresenta a página do histórico diário
+        # Apresenta a página do histórico
         return render_template(
             "historico.html",
             bebes=bebes,
             id_bebe_selecionado=id_bebe_selecionado,
             data_selecionada=data_selecionada,
+            categoria_selecionada=categoria_selecionada,
+            categorias=CATEGORIAS,
             registros=registros,
             erro=erro
         )
